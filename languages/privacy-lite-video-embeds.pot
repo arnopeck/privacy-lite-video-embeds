@@ -115,7 +115,8 @@ msgstr ""
 #, php-format
 msgid ""
 "Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
+"local thumbnails. Repeated runs continue from where the previous run "
+"stopped."
 msgstr ""
 
 #: privacy-lite-video-embeds.php:211

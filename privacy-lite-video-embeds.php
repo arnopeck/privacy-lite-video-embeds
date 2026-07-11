@@ -3,7 +3,7 @@
  * Plugin Name: Privacy Lite Video Embeds for YouTube
  * Plugin URI: https://github.com/arnopeck/privacy-lite-video-embeds
  * Description: Replaces video embeds from YouTube with local thumbnails and loads the youtube-nocookie player only after user interaction.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Arno Peck
  * Author URI: https://github.com/arnopeck
  * Text Domain: privacy-lite-video-embeds
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 final class PLVE_Privacy_Lite_Video_Embeds {
-    private const VERSION = '1.0.0';
+    private const VERSION = '1.0.1';
     private const OPTION_NAME = 'plve_settings';
     private const FAILED_KEYS_OPTION = 'plve_failed_thumbnail_keys';
     private const SCAN_OFFSET_OPTION = 'plve_scan_offset';

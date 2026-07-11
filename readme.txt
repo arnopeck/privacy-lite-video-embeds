@@ -5,7 +5,7 @@ Tags: youtube, embeds, privacy, performance, lazy load
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,10 +127,18 @@ Open a page containing a YouTube embed and use your browser DevTools.
 
 == Changelog ==
 
+= 1.0.1 =
+* Missing thumbnails are now downloaded in the background after the page has rendered, so a cold thumbnail cache never slows down visitor page loads.
+* The content scanner now continues from where the previous run stopped, so repeated runs can process sites with more than 50 posts.
+* Internal cleanup.
+
 = 1.0.0 =
 * Initial plugin implementation.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Performance fix: thumbnail downloads no longer block visitor page loads; scanner now covers all content across repeated runs.
 
 = 1.0.0 =
 Initial plugin implementation.
