@@ -126,12 +126,8 @@ msgstr "コンテンツをスキャンし、サムネイルが欠けている部
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
-msgstr ""
-"1回のプレイで公開された公開投稿やページを最大%dスキャンし、ローカルサムネイル"
-"が欠けているものをダウンロードします。"
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "1回のプレイで公開された公開投稿やページを最大%dスキャンし、ローカルサムネイルが欠けているものをダウンロードします。繰り返し実行すると、前回の実行が停止した位置から続行されます。"
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

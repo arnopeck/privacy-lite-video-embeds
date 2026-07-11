@@ -119,11 +119,8 @@ msgstr "扫描内容并生成缺失的缩略图"
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
-msgstr ""
-"每次运行最多扫描%d篇已发布的公开帖子/页面，并下载缺少本地缩略图的帖子。"
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "每次运行最多扫描%d篇已发布的公开帖子/页面，并下载缺少本地缩略图的帖子。重复运行将从上次运行停止的位置继续。"
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

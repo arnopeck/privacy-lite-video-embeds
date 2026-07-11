@@ -115,9 +115,8 @@ msgstr "सामग्री को स्कैन करें और ला�
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing local thumbnails."
-msgstr "प्रति रन %d प्रकाशित सार्वजनिक पोस्ट/पेज तक स्कैन करता है और स्थानीय थंबनेल गायब हो जाता है।"
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "प्रति रन %d प्रकाशित सार्वजनिक पोस्ट/पेज तक स्कैन करता है और स्थानीय थंबनेल गायब हो जाता है। बार-बार चलाने पर स्कैन वहीं से जारी रहता है जहाँ पिछली बार रुका था।"
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

@@ -119,10 +119,8 @@ msgstr "掃描內容並產生缺少的縮圖"
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
-msgstr "每次遊玩最多掃描%d篇公開文章/頁面，並下載缺少本地縮圖的文章。"
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "每次遊玩最多掃描%d篇公開文章/頁面，並下載缺少本地縮圖的文章。重複執行將從上次執行停止的位置繼續。"
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

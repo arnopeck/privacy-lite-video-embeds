@@ -128,12 +128,8 @@ msgstr "Memindai konten dan membuat thumbnail yang hilang"
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
-msgstr ""
-"Memindai hingga %d postingan/halaman publik yang diterbitkan per eksekusi "
-"dan mengunduh thumbnail lokal yang hilang."
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "Memindai hingga %d postingan/halaman publik yang diterbitkan per eksekusi dan mengunduh thumbnail lokal yang hilang. Menjalankan ulang akan melanjutkan dari titik terakhir proses sebelumnya berhenti."
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

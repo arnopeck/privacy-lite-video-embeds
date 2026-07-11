@@ -127,12 +127,8 @@ msgstr "Inhalt scannen und fehlende Vorschaubilder erstellen"
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
-msgstr ""
-"Scannt bis zu %d veröffentlichte öffentliche Beiträge/Seiten pro Durchlauf "
-"und Downloads, bei denen lokale Vorschaubilder fehlen."
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "Scannt bis zu %d veröffentlichte öffentliche Beiträge/Seiten pro Durchlauf und Downloads, bei denen lokale Vorschaubilder fehlen. Wiederholte Durchläufe setzen dort fort, wo der vorherige Durchlauf aufgehört hat."
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

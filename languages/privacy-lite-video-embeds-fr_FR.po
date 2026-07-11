@@ -131,12 +131,8 @@ msgstr "Scannez le contenu et générez les vignettes manquantes"
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
-msgstr ""
-"Scanne jusqu’à %d publications/pages publiques publiées par run et "
-"télécharge les miniatures locales manquantes."
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "Scanne jusqu’à %d publications/pages publiques publiées par run et télécharge les miniatures locales manquantes. Les exécutions répétées reprennent là où l'exécution précédente s'est arrêtée."
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

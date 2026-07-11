@@ -24,13 +24,13 @@ The YouTube player is created only after user interaction and uses `https://www.
 - **WordPress:** 6.0 or later. In the WordPress.org `readme.txt` format this is expressed as `Requires at least: 6.0`.
 - **PHP:** 7.4 or later.
 
-## Features in v1.0.0
+## Features
 
 - Replaces Gutenberg YouTube embed blocks.
 - Optional replacement scope for all YouTube videos found in post content.
 - Replaces classic oEmbed output when scope is set to “All”.
 - Replaces manually pasted YouTube iframes when scope is set to “All”.
-- Downloads YouTube thumbnails server-side into the WordPress uploads directory.
+- Downloads YouTube thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
 - Pre-generates local thumbnails when a post is saved, where possible.
 - Avoids repeated failed thumbnail downloads for 12 hours.
 - Serves thumbnails locally from `/wp-content/uploads/privacy-lite-video-embeds/`.
@@ -77,7 +77,7 @@ The settings page includes two tools.
 
 ### Scan content and generate missing thumbnails
 
-Scans up to 50 published public posts/pages per run and downloads missing local thumbnails.
+Scans up to 50 published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped, so the whole site can be covered by running the tool multiple times.
 
 This is useful for existing sites with old YouTube embeds already published before installing the plugin.
 
@@ -95,9 +95,11 @@ After clearing, thumbnails are regenerated when content is scanned, saved, or vi
 
 The plugin does not print remote YouTube thumbnails in the frontend.
 
-When a YouTube video is found, the plugin attempts to download a thumbnail server-side from YouTube and saves it locally in:
+When a YouTube video is found and no local thumbnail exists yet, the placeholder first shows a local CSS fallback and the thumbnail is downloaded server-side in the background, triggered by a same-site AJAX request from the placeholder. The download never blocks the page render. The thumbnail is saved locally in:
 
 `wp-content/uploads/privacy-lite-video-embeds/`
+
+and appears automatically once ready; subsequent visits serve it directly.
 
 It tries, in order:
 

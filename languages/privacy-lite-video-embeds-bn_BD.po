@@ -124,12 +124,8 @@ msgstr "সামগ্রী স্ক্যান করুন এবং অ�
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing local "
-"thumbnails."
-msgstr ""
-"প্রতি রানে %d প্রকাশিত সর্বজনীন পোস্ট/পৃষ্ঠাগুলি স্ক্যান করে এবং অনুপস্থিত স্থানীয় থাম্বনেইলগুলি "
-"ডাউনলোড করে।"
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "প্রতি রানে %d প্রকাশিত সর্বজনীন পোস্ট/পৃষ্ঠাগুলি স্ক্যান করে এবং অনুপস্থিত স্থানীয় থাম্বনেইলগুলি ডাউনলোড করে। পুনরায় চালালে স্ক্যান আগের বার যেখানে থেমেছিল সেখান থেকে চলতে থাকে।"
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"

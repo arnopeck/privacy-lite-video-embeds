@@ -38,7 +38,7 @@ Important: this plugin is a technical privacy/performance aid. It does not const
 * Optional replacement scope for all YouTube videos found in post content.
 * Replaces classic oEmbed output when scope is set to "All".
 * Replaces manually pasted YouTube iframes when scope is set to "All".
-* Downloads YouTube thumbnails server-side into the WordPress uploads directory.
+* Downloads YouTube thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
 * Serves thumbnails locally from `/wp-content/uploads/privacy-lite-video-embeds/`.
 * Falls back to a local CSS placeholder when no thumbnail can be downloaded.
 * Loads YouTube only after click.
@@ -109,6 +109,10 @@ Yes. The settings page includes a color picker for the overlay play button shown
 = What happens if a thumbnail cannot be downloaded? =
 
 The plugin displays a local CSS fallback placeholder. Failed thumbnail download attempts are cached for 12 hours to avoid repeated server-side requests.
+
+= When are thumbnails downloaded? =
+
+In the background, never during a visitor page load. When a placeholder is rendered without a cached thumbnail, it shows the CSS fallback and the thumbnail is fetched server-side via a same-site AJAX request, then appears automatically. Thumbnails are also pre-generated when a post is saved and by the admin scan tool.
 
 = How do I test the privacy behavior? =
 

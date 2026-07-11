@@ -127,12 +127,8 @@ msgstr "مواد کو اسکین کریں اور گمشدہ تھمب نیلز ت
 #. translators: %d: maximum number of published public posts/pages scanned per run.
 #: privacy-lite-video-embeds.php:199
 #, php-format
-msgid ""
-"Scans up to %d published public posts/pages per run and downloads missing "
-"local thumbnails."
-msgstr ""
-"ہر رن میں %d شائع شدہ عوامی پوسٹس/صفحات کو اسکین کرتا ہے اور غائب مقامی تھمب "
-"نیلز ڈاؤن لوڈ کرتا ہے۔"
+msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr "ہر رن میں %d شائع شدہ عوامی پوسٹس/صفحات کو اسکین کرتا ہے اور غائب مقامی تھمب نیلز ڈاؤن لوڈ کرتا ہے۔ دوبارہ چلانے پر اسکین وہیں سے جاری رہتا ہے جہاں پچھلی بار رکا تھا۔"
 
 #: privacy-lite-video-embeds.php:211
 msgid "Clear local thumbnail cache"
