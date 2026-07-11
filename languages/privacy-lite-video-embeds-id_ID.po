@@ -4,9 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Privacy Lite Video Embeds for YouTube 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/arnopeck/privacy-lite-video-embeds/"
-"issues\n"
-"POT-Creation-Date: 2026-06-09 19:55+0200\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/privacy-lite-"
+"video-embeds\n"
+"POT-Creation-Date: 2026-07-11T15:49:57+00:00\n"
 "PO-Revision-Date: 2026-06-09 20:00+0200\n"
 "Last-Translator: Arno Peck <arnopeck@gmail.com>\n"
 "Language-Team: Indonesian\n"
@@ -17,15 +17,45 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 "X-Domain: privacy-lite-video-embeds\n"
 
-#: privacy-lite-video-embeds.php:98
+#. Plugin Name of the plugin
+#: privacy-lite-video-embeds.php privacy-lite-video-embeds.php:155
+#: privacy-lite-video-embeds.php:170
+msgid "Privacy Lite Video Embeds for YouTube"
+msgstr "Penyematan Video Privacy Lite untuk YouTube"
+
+#. Plugin URI of the plugin
+#: privacy-lite-video-embeds.php
+msgid "https://github.com/arnopeck/privacy-lite-video-embeds"
+msgstr "https://github.com/arnopeck/privacy-lite-video-embeds"
+
+#. Description of the plugin
+#: privacy-lite-video-embeds.php
+msgid ""
+"Replaces video embeds from YouTube with local thumbnails and loads the "
+"youtube-nocookie player only after user interaction."
+msgstr ""
+"Mengganti sematan video dari YouTube dengan thumbnail lokal dan memuat "
+"pemutar youtube-nocookie hanya setelah interaksi pengguna."
+
+#. Author of the plugin
+#: privacy-lite-video-embeds.php
+msgid "Arno Peck"
+msgstr "Arno Peck"
+
+#. Author URI of the plugin
+#: privacy-lite-video-embeds.php
+msgid "https://github.com/arnopeck"
+msgstr "https://github.com/arnopeck"
+
+#: privacy-lite-video-embeds.php:106
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: privacy-lite-video-embeds.php:116
+#: privacy-lite-video-embeds.php:124
 msgid "Click-to-load video embeds"
 msgstr "Penyematan video klik untuk memuat"
 
-#: privacy-lite-video-embeds.php:118
+#: privacy-lite-video-embeds.php:126
 msgid ""
 "Replace video embeds from YouTube with local thumbnails and load the video "
 "player only after click."
@@ -33,27 +63,27 @@ msgstr ""
 "Ganti sematan video dari YouTube dengan thumbnail lokal dan muat pemutar "
 "video hanya setelah mengklik."
 
-#: privacy-lite-video-embeds.php:123
+#: privacy-lite-video-embeds.php:131
 msgid "Replacement scope"
 msgstr "Ruang lingkup penggantian"
 
-#: privacy-lite-video-embeds.php:124
+#: privacy-lite-video-embeds.php:132
 msgid "Consent text"
 msgstr "Teks persetujuan"
 
-#: privacy-lite-video-embeds.php:125
+#: privacy-lite-video-embeds.php:133
 msgid "Consent message"
 msgstr "Pesan izin"
 
-#: privacy-lite-video-embeds.php:126
+#: privacy-lite-video-embeds.php:134
 msgid "Autoplay after click"
 msgstr "Putar otomatis setelah klik"
 
-#: privacy-lite-video-embeds.php:127
+#: privacy-lite-video-embeds.php:135
 msgid "Play button color"
 msgstr "Warna tombol putar"
 
-#: privacy-lite-video-embeds.php:137
+#: privacy-lite-video-embeds.php:144
 msgid ""
 "This site uses Privacy Lite Video Embeds for YouTube to display YouTube "
 "videos with a local placeholder. Before a visitor clicks a video "
@@ -71,25 +101,20 @@ msgstr ""
 "ditingkatkan privasi dan YouTube/Google dapat memproses data sesuai dengan "
 "persyaratan dan kebijakan privasi mereka sendiri."
 
-#. Plugin Name of the plugin/theme
-#: privacy-lite-video-embeds.php:147 privacy-lite-video-embeds.php:162
-msgid "Privacy Lite Video Embeds for YouTube"
-msgstr "Penyematan Video Privacy Lite untuk YouTube"
-
-#: privacy-lite-video-embeds.php:148
+#: privacy-lite-video-embeds.php:156
 msgid "Privacy Lite Video"
 msgstr "Privacy Lite Video"
 
-#: privacy-lite-video-embeds.php:163
+#: privacy-lite-video-embeds.php:171
 msgid "Fast video embeds for YouTube. Nothing loads until click."
 msgstr ""
 "Penyematan video cepat untuk YouTube. Tidak ada yang dimuat sampai klik."
 
-#: privacy-lite-video-embeds.php:169
+#: privacy-lite-video-embeds.php:177
 msgid "Privacy behavior"
 msgstr "Perilaku privasi"
 
-#: privacy-lite-video-embeds.php:170
+#: privacy-lite-video-embeds.php:178
 msgid ""
 "Before click, the frontend loads only local HTML, CSS, JavaScript and "
 "locally cached thumbnails. YouTube is loaded from youtube-nocookie.com only "
@@ -99,7 +124,7 @@ msgstr ""
 "thumbnail yang di-cache secara lokal. YouTube dimuat dari youtube-"
 "nocookie.com hanya setelah pengunjung mengklik placeholder."
 
-#: privacy-lite-video-embeds.php:171
+#: privacy-lite-video-embeds.php:179
 msgid ""
 "To verify this, open your browser Network panel and reload a page with a "
 "YouTube embed: before the click there should be no third-party video player "
@@ -109,11 +134,11 @@ msgstr ""
 "halaman dengan penyematan YouTube: sebelum klik seharusnya tidak ada "
 "permintaan pemutar video pihak ketiga yang dimulai oleh plugin ini."
 
-#: privacy-lite-video-embeds.php:188
+#: privacy-lite-video-embeds.php:196
 msgid "Thumbnail tools"
 msgstr "Alat thumbnail"
 
-#: privacy-lite-video-embeds.php:189
+#: privacy-lite-video-embeds.php:197
 msgid ""
 "Use these tools for existing content, troubleshooting, or after changing "
 "many YouTube embeds."
@@ -121,25 +146,30 @@ msgstr ""
 "Gunakan alat ini untuk konten yang ada, pemecahan masalah, atau setelah "
 "mengubah banyak penyematan YouTube."
 
-#: privacy-lite-video-embeds.php:194
+#: privacy-lite-video-embeds.php:202
 msgid "Scan content and generate missing thumbnails"
 msgstr "Memindai konten dan membuat thumbnail yang hilang"
 
 #. translators: %d: maximum number of published public posts/pages scanned per run.
-#: privacy-lite-video-embeds.php:199
+#: privacy-lite-video-embeds.php:207
 #, php-format
-msgid "Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped."
-msgstr "Memindai hingga %d postingan/halaman publik yang diterbitkan per eksekusi dan mengunduh thumbnail lokal yang hilang. Menjalankan ulang akan melanjutkan dari titik terakhir proses sebelumnya berhenti."
+msgid ""
+"Scans up to %d published public posts/pages per run and downloads missing "
+"local thumbnails. Repeated runs continue from where the previous run stopped."
+msgstr ""
+"Memindai hingga %d postingan/halaman publik yang diterbitkan per eksekusi "
+"dan mengunduh thumbnail lokal yang hilang. Menjalankan ulang akan "
+"melanjutkan dari titik terakhir proses sebelumnya berhenti."
 
-#: privacy-lite-video-embeds.php:211
+#: privacy-lite-video-embeds.php:219
 msgid "Clear local thumbnail cache"
 msgstr "Hapus cache thumbnail lokal"
 
-#: privacy-lite-video-embeds.php:216
+#: privacy-lite-video-embeds.php:224
 msgid "Delete all locally cached YouTube thumbnails?"
 msgstr "Menghapus semua thumbnail YouTube yang di-cache secara lokal?"
 
-#: privacy-lite-video-embeds.php:220
+#: privacy-lite-video-embeds.php:228
 msgid ""
 "Deletes locally cached thumbnail files and clears failed-download retry "
 "markers. Thumbnails will be regenerated when content is scanned, saved, or "
@@ -149,15 +179,15 @@ msgstr ""
 "coba ulang yang gagal diunduh. Thumbnail akan dibuat ulang saat konten "
 "dipindai, disimpan, atau dilihat."
 
-#: privacy-lite-video-embeds.php:231
+#: privacy-lite-video-embeds.php:239
 msgid "Only Gutenberg YouTube embed blocks"
 msgstr "Hanya blok sematan YouTube Gutenberg"
 
-#: privacy-lite-video-embeds.php:232
+#: privacy-lite-video-embeds.php:240
 msgid "All YouTube videos found in content"
 msgstr "Semua video YouTube ditemukan dalam konten"
 
-#: privacy-lite-video-embeds.php:234
+#: privacy-lite-video-embeds.php:242
 msgid ""
 "Use “All” to also replace classic oEmbeds and manually pasted YouTube "
 "iframes."
@@ -165,29 +195,29 @@ msgstr ""
 "Gunakan \"Semua\" untuk juga mengganti oEmbeds klasik dan iframe YouTube "
 "yang ditempelkan secara manual."
 
-#: privacy-lite-video-embeds.php:243
+#: privacy-lite-video-embeds.php:251
 msgid "Show a short privacy message inside the placeholder."
 msgstr "Tampilkan pesan privasi singkat di dalam placeholder."
 
-#: privacy-lite-video-embeds.php:252
+#: privacy-lite-video-embeds.php:260
 msgid "Displayed only if the consent text option is enabled."
 msgstr "Ditampilkan hanya jika opsi teks izin diaktifkan."
 
-#: privacy-lite-video-embeds.php:261
+#: privacy-lite-video-embeds.php:269
 msgid "Start playback immediately after the user clicks the placeholder."
 msgstr "Mulai pemutaran segera setelah pengguna mengklik placeholder."
 
-#: privacy-lite-video-embeds.php:270
+#: privacy-lite-video-embeds.php:278
 msgid "Choose the overlay play button color shown before the video is loaded."
 msgstr ""
 "Pilih warna tombol putar overlay yang ditampilkan sebelum video dimuat."
 
-#: privacy-lite-video-embeds.php:296 privacy-lite-video-embeds.php:322
+#: privacy-lite-video-embeds.php:304 privacy-lite-video-embeds.php:330
 msgid "You do not have permission to run this tool."
 msgstr "Anda tidak memiliki izin untuk menjalankan alat ini."
 
 #. translators: 1: posts scanned, 2: videos found, 3: existing thumbnails, 4: generated thumbnails, 5: failed or unavailable thumbnails.
-#: privacy-lite-video-embeds.php:434
+#: privacy-lite-video-embeds.php:443
 #, php-format
 msgid ""
 "Scan complete. Posts scanned: %1$d. Videos found: %2$d. Existing thumbnails: "
@@ -197,49 +227,29 @@ msgstr ""
 "Thumbnail yang ada: %3$d. Dihasilkan: %4$d. Gagal atau tidak tersedia: %5$d."
 
 #. translators: %d: number of deleted local thumbnail files.
-#: privacy-lite-video-embeds.php:456
+#: privacy-lite-video-embeds.php:465
 #, php-format
 msgid "Local thumbnail cache cleared. Deleted files: %d."
 msgstr "Cache thumbnail lokal dihapus. File yang dihapus: %d."
 
-#: privacy-lite-video-embeds.php:481
+#: privacy-lite-video-embeds.php:490
 msgid "Support development"
 msgstr "Mendukung pengembangan"
 
-#: privacy-lite-video-embeds.php:482
+#: privacy-lite-video-embeds.php:491
 msgid "Buy me a coffee on Ko-fi"
 msgstr "Belikan saya kopi di Ko-fi"
 
 #. translators: %s: video title.
-#: privacy-lite-video-embeds.php:554
+#: privacy-lite-video-embeds.php:580
 #, php-format
 msgid "Play video: %s"
 msgstr "Putar video: %s"
 
-#: privacy-lite-video-embeds.php:556
+#: privacy-lite-video-embeds.php:582
 msgid "Play YouTube video"
 msgstr "Putar video YouTube"
 
-#: privacy-lite-video-embeds.php:801
+#: privacy-lite-video-embeds.php:851
 msgid "The video is loaded from YouTube only after your click."
 msgstr "Video dimuat dari YouTube hanya setelah Anda mengklik."
-
-#. Plugin URI of the plugin/theme
-msgid "https://github.com/arnopeck/privacy-lite-video-embeds"
-msgstr "https://github.com/arnopeck/privacy-lite-video-embeds"
-
-#. Description of the plugin/theme
-msgid ""
-"Replaces video embeds from YouTube with local thumbnails and loads the "
-"youtube-nocookie player only after user interaction."
-msgstr ""
-"Mengganti sematan video dari YouTube dengan thumbnail lokal dan memuat "
-"pemutar youtube-nocookie hanya setelah interaksi pengguna."
-
-#. Author of the plugin/theme
-msgid "Arno Peck"
-msgstr "Arno Peck"
-
-#. Author URI of the plugin/theme
-msgid "https://github.com/arnopeck"
-msgstr "https://github.com/arnopeck"

@@ -603,7 +603,8 @@ final class PLVE_Privacy_Lite_Video_Embeds {
     }
 
     public function handle_thumbnail_request(): void {
-        $video_id = isset($_GET['video_id']) ? $this->sanitize_video_id((string) wp_unslash($_GET['video_id'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only endpoint; cached pages cannot carry fresh nonces. Requests are gated by a render-time transient and the response contains no private data.
+        $video_id = isset($_GET['video_id']) ? $this->sanitize_video_id(sanitize_text_field((string) wp_unslash($_GET['video_id']))) : '';
         if (!$video_id) {
             wp_send_json_error(null, 400);
         }
