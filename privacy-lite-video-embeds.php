@@ -22,6 +22,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
     private const VERSION = '1.0.0';
     private const OPTION_NAME = 'plve_settings';
     private const FAILED_KEYS_OPTION = 'plve_failed_thumbnail_keys';
+    private const SCAN_OFFSET_OPTION = 'plve_scan_offset';
     private const THUMB_DIR = 'privacy-lite-video-embeds';
     private const FAILED_THUMB_TTL = 12 * HOUR_IN_SECONDS;
     private const MAX_SCAN_POSTS = 50;
@@ -47,6 +48,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         add_action('admin_post_plve_clear_thumbnails', [$this, 'handle_clear_thumbnails']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('save_post', [$this, 'prime_post_thumbnails'], 20, 3);
+        add_action('plve_download_thumbnail', [$this, 'download_thumbnail_event']);
 
         add_filter('plugin_action_links_' . plugin_basename(__FILE__), [$this, 'add_plugin_action_links']);
         add_filter('render_block', [$this, 'filter_render_block'], 20, 2);
@@ -196,7 +198,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
                         <?php
                         printf(
                             /* translators: %d: maximum number of published public posts/pages scanned per run. */
-                            esc_html__('Scans up to %d published public posts/pages per run and downloads missing local thumbnails.', 'privacy-lite-video-embeds'),
+                            esc_html__('Scans up to %d published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped.', 'privacy-lite-video-embeds'),
                             esc_html((string) self::MAX_SCAN_POSTS)
                         );
                         ?>
@@ -325,6 +327,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         check_admin_referer('plve_clear_thumbnails');
         $deleted = $this->clear_thumbnail_cache();
         $this->clear_failed_thumbnail_transients();
+        delete_option(self::SCAN_OFFSET_OPTION);
 
         wp_safe_redirect(
             add_query_arg(
@@ -506,14 +509,18 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             'failed' => 0,
         ];
 
+        // Stable ID order + stored offset so repeated runs walk past the first batch.
+        $offset = absint(get_option(self::SCAN_OFFSET_OPTION, 0));
+
         $query = new WP_Query([
             'post_type' => $this->public_post_types(),
             'post_status' => 'publish',
             'posts_per_page' => $limit,
+            'offset' => $offset,
             'fields' => 'ids',
             'no_found_rows' => true,
-            'orderby' => 'modified',
-            'order' => 'DESC',
+            'orderby' => 'ID',
+            'order' => 'ASC',
             's' => 'youtu',
         ]);
 
@@ -541,13 +548,24 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             }
         }
 
+        if (count($query->posts) < $limit) {
+            delete_option(self::SCAN_OFFSET_OPTION);
+        } else {
+            update_option(self::SCAN_OFFSET_OPTION, $offset + count($query->posts), false);
+        }
+
         wp_reset_postdata();
         return $result;
     }
 
     private function render_placeholder(string $video_id, string $title = ''): string {
         $settings = $this->settings();
-        $thumb = $this->get_local_thumbnail($video_id);
+        $thumb = $this->thumbnail_exists($video_id) ? $this->thumbnail_file($video_id) : null;
+
+        if (!$thumb) {
+            // Never download during a visitor render: defer to cron, show the CSS fallback meanwhile.
+            wp_schedule_single_event(time(), 'plve_download_thumbnail', [$video_id]);
+        }
 
         if ($title) {
             /* translators: %s: video title. */
@@ -574,6 +592,10 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         </div>
         <?php
         return trim((string) ob_get_clean());
+    }
+
+    public function download_thumbnail_event(string $video_id): void {
+        $this->get_local_thumbnail($video_id);
     }
 
     private function get_local_thumbnail(string $video_id): ?array {
@@ -673,10 +695,9 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             if (!empty($block['blockName']) && 'core/embed' === $block['blockName']) {
                 $attrs = isset($block['attrs']) && is_array($block['attrs']) ? $block['attrs'] : [];
                 $url = isset($attrs['url']) ? (string) $attrs['url'] : '';
-                $provider = isset($attrs['providerNameSlug']) ? sanitize_key((string) $attrs['providerNameSlug']) : '';
                 $video_id = $this->extract_video_id($url);
 
-                if ($video_id && ('youtube' === $provider || $video_id)) {
+                if ($video_id) {
                     $video_ids[] = $video_id;
                 }
             }

@@ -39,6 +39,7 @@ function plve_uninstall_delete_failed_transients(): void {
 
 function plve_uninstall_for_current_site(): void {
     delete_option('plve_settings');
+    delete_option('plve_scan_offset');
     plve_uninstall_delete_failed_transients();
     plve_uninstall_delete_thumbnail_cache();
 }
