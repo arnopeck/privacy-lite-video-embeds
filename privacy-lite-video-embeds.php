@@ -48,7 +48,8 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         add_action('admin_post_plve_clear_thumbnails', [$this, 'handle_clear_thumbnails']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('save_post', [$this, 'prime_post_thumbnails'], 20, 3);
-        add_action('plve_download_thumbnail', [$this, 'download_thumbnail_event']);
+        add_action('wp_ajax_plve_thumbnail', [$this, 'handle_thumbnail_request']);
+        add_action('wp_ajax_nopriv_plve_thumbnail', [$this, 'handle_thumbnail_request']);
 
         add_filter('plugin_action_links_' . plugin_basename(__FILE__), [$this, 'add_plugin_action_links']);
         add_filter('render_block', [$this, 'filter_render_block'], 20, 2);
@@ -79,6 +80,11 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             '.plve-video{--plve-play-color:' . esc_html($this->settings()['play_button_color']) . ';}'
         );
         wp_enqueue_script('privacy-lite-video-embeds', plugins_url('assets/privacy-lite-video-embeds.js', __FILE__), [], self::VERSION, true);
+        wp_add_inline_script(
+            'privacy-lite-video-embeds',
+            'window.plveAjaxUrl = ' . wp_json_encode(admin_url('admin-ajax.php')) . ';',
+            'before'
+        );
     }
 
     public function enqueue_admin_assets(string $hook_suffix): void {
@@ -563,8 +569,10 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         $thumb = $this->thumbnail_exists($video_id) ? $this->thumbnail_file($video_id) : null;
 
         if (!$thumb) {
-            // Never download during a visitor render: defer to cron, show the CSS fallback meanwhile.
-            wp_schedule_single_event(time(), 'plve_download_thumbnail', [$video_id]);
+            // Never download during a visitor render: mark the ID as pending so the
+            // frontend can fetch it via AJAX, and show the CSS fallback meanwhile.
+            // Long TTL so placeholders served from page caches can still hydrate.
+            set_transient($this->pending_thumbnail_transient_key($video_id), 1, DAY_IN_SECONDS);
         }
 
         if ($title) {
@@ -594,8 +602,28 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return trim((string) ob_get_clean());
     }
 
-    public function download_thumbnail_event(string $video_id): void {
-        $this->get_local_thumbnail($video_id);
+    public function handle_thumbnail_request(): void {
+        $video_id = isset($_GET['video_id']) ? $this->sanitize_video_id((string) wp_unslash($_GET['video_id'])) : '';
+        if (!$video_id) {
+            wp_send_json_error(null, 400);
+        }
+
+        // Only download IDs a placeholder actually rendered, so the public
+        // endpoint cannot be used to cache arbitrary videos.
+        if (!$this->thumbnail_exists($video_id) && !get_transient($this->pending_thumbnail_transient_key($video_id))) {
+            wp_send_json_error(null, 403);
+        }
+
+        $thumb = $this->get_local_thumbnail($video_id);
+        if (!$thumb) {
+            wp_send_json_error(null, 404);
+        }
+
+        wp_send_json_success(['url' => $thumb['url']]);
+    }
+
+    private function pending_thumbnail_transient_key(string $video_id): string {
+        return 'plve_thumb_pending_' . md5($video_id);
     }
 
     private function get_local_thumbnail(string $video_id): ?array {
