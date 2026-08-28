@@ -3,7 +3,7 @@
  * Plugin Name: Privacy Lite Video Embeds for YouTube
  * Plugin URI: https://github.com/arnopeck/privacy-lite-video-embeds
  * Description: Replaces video embeds from YouTube with local thumbnails and loads the youtube-nocookie player only after user interaction.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Arno Peck
  * Author URI: https://github.com/arnopeck
  * Text Domain: privacy-lite-video-embeds
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 final class PLVE_Privacy_Lite_Video_Embeds {
-    private const VERSION = '1.0.1';
+    private const VERSION = '1.0.2';
     private const OPTION_NAME = 'plve_settings';
     private const FAILED_KEYS_OPTION = 'plve_failed_thumbnail_keys';
     private const SCAN_OFFSET_OPTION = 'plve_scan_offset';
@@ -281,19 +281,21 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
     public function sanitize_settings($input): array {
         $defaults = $this->default_settings();
-        $input = is_array($input) ? $input : [];
+        if (!is_array($input)) {
+            return $defaults;
+        }
 
-        $scope = isset($input['scope']) ? sanitize_key((string) $input['scope']) : $defaults['scope'];
+        $scope = isset($input['scope']) && is_scalar($input['scope']) ? sanitize_key((string) $input['scope']) : $defaults['scope'];
         if (!in_array($scope, ['gutenberg', 'all'], true)) {
             $scope = $defaults['scope'];
         }
 
-        $play_button_color = isset($input['play_button_color']) ? sanitize_hex_color((string) $input['play_button_color']) : '';
+        $play_button_color = isset($input['play_button_color']) && is_scalar($input['play_button_color']) ? sanitize_hex_color((string) $input['play_button_color']) : '';
 
         return [
             'scope' => $scope,
             'show_consent_text' => !empty($input['show_consent_text']),
-            'consent_text' => isset($input['consent_text']) ? sanitize_textarea_field((string) $input['consent_text']) : $defaults['consent_text'],
+            'consent_text' => isset($input['consent_text']) && is_scalar($input['consent_text']) ? sanitize_textarea_field((string) $input['consent_text']) : $defaults['consent_text'],
             'autoplay' => !empty($input['autoplay']),
             'play_button_color' => $play_button_color ?: $defaults['play_button_color'],
         ];
@@ -370,7 +372,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return $this->render_placeholder($video_id, $this->extract_title_from_html($block_content));
     }
 
-    public function filter_oembed_html(string $html, string $url, array $attr, int $post_id): string {
+    public function filter_oembed_html(string $html, string $url, array $attr, ?int $post_id): string {
         unset($attr, $post_id);
 
         if (is_admin() || 'all' !== $this->settings()['scope']) {
@@ -841,7 +843,12 @@ final class PLVE_Privacy_Lite_Video_Embeds {
     }
 
     private function settings(): array {
-        return wp_parse_args((array) get_option(self::OPTION_NAME, []), $this->default_settings());
+        $settings = get_option(self::OPTION_NAME, []);
+        if (!is_array($settings)) {
+            return $this->default_settings();
+        }
+
+        return $this->sanitize_settings(wp_parse_args($settings, $this->default_settings()));
     }
 
     private function default_settings(): array {
