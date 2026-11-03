@@ -111,7 +111,7 @@ The downloaded image is validated before being saved.
 
 If no valid thumbnail can be downloaded, the frontend uses a CSS-only local placeholder. Failed thumbnail download attempts are cached for 12 hours to avoid repeated server-side requests.
 
-When a post is saved, the plugin also scans the content and tries to pre-generate thumbnails for detected YouTube videos. This keeps the frontend lighter for newly edited content.
+When a post is saved, the plugin also scans the content and queues missing thumbnails for background generation via WordPress cron. This keeps the frontend lighter for newly edited content.
 
 ## External services
 

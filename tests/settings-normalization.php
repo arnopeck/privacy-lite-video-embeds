@@ -38,6 +38,9 @@ set_error_handler(
 require dirname(__DIR__) . '/privacy-lite-video-embeds.php';
 
 $method = new ReflectionMethod(PLVE_Privacy_Lite_Video_Embeds::class, 'settings');
+if (PHP_VERSION_ID < 80100) {
+    $method->setAccessible(true);
+}
 $actual = $method->invoke(PLVE_Privacy_Lite_Video_Embeds::instance());
 
 assert($actual === [

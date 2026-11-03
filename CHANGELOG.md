@@ -1,5 +1,27 @@
 # Changelog
 
+## Planned for next release
+
+- Add Vimeo support with locally cached thumbnails, no browser requests to Vimeo before click, and a click-to-load player using `dnt=1`. Preserve the `h` hash for unlisted videos.
+- Explain that Vimeo's DNT mode can still use essential security cookies and receive existing Vimeo cookies. See [Vimeo player cookies](https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies/).
+
+## 1.0.5
+
+- Deferred player insertion until click handlers finish, fixing keyboard activation alongside Lightbox PhotoSwipe.
+
+## 1.0.4
+
+- Recognize valid iframe attribute spacing, unquoted sources, and fallback content.
+- Validate YouTube URL hosts and paths before replacing embeds or collecting thumbnail IDs.
+- Recover missing thumbnail images from cached pages after the thumbnail cache is cleared.
+- Queue save-time thumbnail downloads in WordPress cron without delaying post saves.
+- Clean every site in large multisite networks and remove scheduled thumbnail jobs on uninstall.
+
+## 1.0.3
+
+- Preserved original embeds in feeds, Gutenberg captions, and video start times.
+- Signed thumbnail requests remain valid when pages are cached for longer than a day.
+
 ## 1.0.2
 
 - Prevented a fatal error when background content processing invokes the oEmbed filter without a post ID.

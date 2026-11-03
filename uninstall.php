@@ -38,6 +38,7 @@ function plve_uninstall_delete_failed_transients(): void {
 }
 
 function plve_uninstall_for_current_site(): void {
+    wp_unschedule_hook('plve_generate_thumbnail');
     delete_option('plve_settings');
     delete_option('plve_scan_offset');
     plve_uninstall_delete_failed_transients();
@@ -45,12 +46,16 @@ function plve_uninstall_for_current_site(): void {
 }
 
 if (is_multisite()) {
-    $plve_site_ids = get_sites(['fields' => 'ids']);
-    foreach ($plve_site_ids as $plve_site_id) {
-        switch_to_blog((int) $plve_site_id);
-        plve_uninstall_for_current_site();
-        restore_current_blog();
-    }
+    $plve_offset = 0;
+    do {
+        $plve_site_ids = get_sites(['fields' => 'ids', 'number' => 100, 'offset' => $plve_offset, 'orderby' => 'id', 'order' => 'ASC']);
+        foreach ($plve_site_ids as $plve_site_id) {
+            switch_to_blog((int) $plve_site_id);
+            plve_uninstall_for_current_site();
+            restore_current_blog();
+        }
+        $plve_offset += count($plve_site_ids);
+    } while (100 === count($plve_site_ids));
 } else {
     plve_uninstall_for_current_site();
 }

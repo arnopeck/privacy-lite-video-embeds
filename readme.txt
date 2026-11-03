@@ -3,9 +3,9 @@ Contributors: arnopeck
 Donate link: https://ko-fi.com/luminescenza
 Tags: youtube, embeds, privacy, performance, lazy load
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,7 +112,7 @@ The plugin displays a local CSS fallback placeholder. Failed thumbnail download 
 
 = When are thumbnails downloaded? =
 
-In the background, never during a visitor page load. When a placeholder is rendered without a cached thumbnail, it shows the CSS fallback and the thumbnail is fetched server-side via a same-site AJAX request, then appears automatically. Thumbnails are also pre-generated when a post is saved and by the admin scan tool.
+In the background, never during a visitor page load. When a placeholder is rendered without a cached thumbnail, it shows the CSS fallback and the thumbnail is fetched server-side via a same-site AJAX request, then appears automatically. Saving a post schedules missing thumbnails for background generation via WordPress cron. The admin scan tool also generates thumbnails.
 
 = How do I test the privacy behavior? =
 
@@ -131,6 +131,20 @@ Open a page containing a YouTube embed and use your browser DevTools.
 
 == Changelog ==
 
+= 1.0.5 =
+* Deferred player insertion until click handlers finish, fixing keyboard activation alongside Lightbox PhotoSwipe.
+
+= 1.0.4 =
+* Recognize valid iframe attribute spacing, unquoted sources, and fallback content.
+* Validate YouTube URL hosts and paths before replacing embeds or collecting thumbnail IDs.
+* Recover missing thumbnail images from cached pages after the thumbnail cache is cleared.
+* Queue save-time thumbnail downloads in WordPress cron without delaying post saves.
+* Clean every site in large multisite networks and remove scheduled thumbnail jobs on uninstall.
+
+= 1.0.3 =
+* Preserved original embeds in feeds, Gutenberg captions, and video start times.
+* Signed thumbnail requests remain valid when pages are cached for longer than a day.
+
 = 1.0.2 =
 * Prevented a fatal error when background content processing invokes the oEmbed filter without a post ID.
 * Stored settings are normalized before use so malformed or externally filtered values fall back safely.
@@ -144,6 +158,15 @@ Open a page containing a YouTube embed and use your browser DevTools.
 * Initial plugin implementation.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Fixes keyboard activation compatibility with Lightbox PhotoSwipe and other document click handlers.
+
+= 1.0.4 =
+Fixes iframe recognition, provider validation, cached thumbnail recovery, background downloads, and multisite cleanup.
+
+= 1.0.3 =
+Fixes feed playback, captions, video start times, and thumbnail downloads from cached pages.
 
 = 1.0.2 =
 Compatibility fix for background content processing and defensive handling of malformed stored settings.

@@ -1,0 +1,54 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const source = fs.readFileSync(path.join(__dirname, '../assets/privacy-lite-video-embeds.js'), 'utf8');
+const timers = [];
+const classes = new Set();
+let clickHandler;
+let insertedIframe;
+const wrapper = {
+  classList: {
+    contains: name => classes.has(name),
+    add: name => classes.add(name)
+  },
+  getAttribute(name) {
+    return {
+      'data-plve-video-id': 'dQw4w9WgXcQ',
+      'data-plve-autoplay': '1',
+      'data-plve-start': '45'
+    }[name] || null;
+  },
+  set innerHTML(value) {
+    assert.equal(value, '');
+    button.parentNode = null;
+  },
+  appendChild(iframe) { insertedIframe = iframe; }
+};
+const button = {
+  parentNode: wrapper,
+  closest(selector) { return selector === '.plve-video__button' ? this : wrapper; }
+};
+const document = {
+  readyState: 'complete',
+  addEventListener(type, handler) { if (type === 'click') clickHandler = handler; },
+  createElement(tag) { assert.equal(tag, 'iframe'); return {}; }
+};
+vm.runInNewContext(source, {
+  document,
+  window: { setTimeout: callback => timers.push(callback) }
+});
+const event = { target: button, preventDefault() {} };
+clickHandler(event);
+assert.equal(button.parentNode, wrapper, 'Later document click listeners must still see the button parent');
+assert.equal(button.parentNode.getAttribute('data-lbwps-width'), null);
+clickHandler(event);
+assert.equal(timers.length, 1, 'Repeated activation must schedule only one player');
+timers.shift()();
+assert.equal(button.parentNode, null);
+assert.match(insertedIframe.src, /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/);
+assert.match(insertedIframe.src, /start=45/);
+console.log('PASS keyboard click preserves the target for other listeners and creates one player');

@@ -3,7 +3,7 @@
  * Plugin Name: Privacy Lite Video Embeds for YouTube
  * Plugin URI: https://github.com/arnopeck/privacy-lite-video-embeds
  * Description: Replaces video embeds from YouTube with local thumbnails and loads the youtube-nocookie player only after user interaction.
- * Version: 1.0.2
+ * Version: 1.0.5
  * Author: Arno Peck
  * Author URI: https://github.com/arnopeck
  * Text Domain: privacy-lite-video-embeds
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 final class PLVE_Privacy_Lite_Video_Embeds {
-    private const VERSION = '1.0.2';
+    private const VERSION = '1.0.5';
     private const OPTION_NAME = 'plve_settings';
     private const FAILED_KEYS_OPTION = 'plve_failed_thumbnail_keys';
     private const SCAN_OFFSET_OPTION = 'plve_scan_offset';
@@ -48,6 +48,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         add_action('admin_post_plve_clear_thumbnails', [$this, 'handle_clear_thumbnails']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('save_post', [$this, 'prime_post_thumbnails'], 20, 3);
+        add_action('plve_generate_thumbnail', [$this, 'generate_thumbnail']);
         add_action('wp_ajax_plve_thumbnail', [$this, 'handle_thumbnail_request']);
         add_action('wp_ajax_nopriv_plve_thumbnail', [$this, 'handle_thumbnail_request']);
 
@@ -352,7 +353,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
     }
 
     public function filter_render_block(string $block_content, array $block): string {
-        if (is_admin() || empty($block_content) || empty($block['blockName']) || 'core/embed' !== $block['blockName']) {
+        if (is_admin() || is_feed() || empty($block_content) || empty($block['blockName']) || 'core/embed' !== $block['blockName']) {
             return $block_content;
         }
 
@@ -369,13 +370,29 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return $block_content;
         }
 
-        return $this->render_placeholder($video_id, $this->extract_title_from_html($block_content));
+        // The oEmbed filter may already have replaced the player inside this figure.
+        if (preg_match('#<div\b[^>]*\bdata-plve-video-id="' . preg_quote($video_id, '#') . '"[^>]*>.*?</div>#s', $block_content, $existing)) {
+            $placeholder = $existing[0];
+        } else {
+            $placeholder = $this->render_placeholder(
+                $video_id,
+                $this->extract_title_from_html($block_content),
+                $this->extract_start_time($url) ?: $this->extract_start_time($block_content)
+            );
+        }
+
+        if (preg_match('#^\s*(<figure\b[^>]*>).*?(</figure>)\s*$#is', $block_content, $figure)) {
+            preg_match('#<figcaption\b[^>]*>.*?</figcaption>#is', $block_content, $caption);
+            return $figure[1] . $placeholder . ($caption[0] ?? '') . $figure[2];
+        }
+
+        return $placeholder;
     }
 
     public function filter_oembed_html(string $html, string $url, array $attr, ?int $post_id): string {
         unset($attr, $post_id);
 
-        if (is_admin() || 'all' !== $this->settings()['scope']) {
+        if (is_admin() || is_feed() || 'all' !== $this->settings()['scope']) {
             return $html;
         }
 
@@ -384,7 +401,11 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return $html;
         }
 
-        return $this->render_placeholder($video_id, $this->extract_title_from_html($html));
+        return $this->render_placeholder(
+            $video_id,
+            $this->extract_title_from_html($html),
+            $this->extract_start_time($url) ?: $this->extract_start_time($html)
+        );
     }
 
     public function filter_content_iframes(string $content): string {
@@ -393,14 +414,15 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         }
 
         return preg_replace_callback(
-            '#<iframe\b[^>]*\bsrc=["\']([^"\']*(?:youtube\.com|youtube-nocookie\.com|youtu\.be)[^"\']*)["\'][^>]*>\s*</iframe>#i',
+            '#<iframe\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>.*?</iframe\s*>#is',
             function (array $matches): string {
-                $video_id = $this->extract_video_id($matches[1]);
+                $url = $this->extract_iframe_src($matches[0]);
+                $video_id = $this->extract_video_id($url);
                 if (!$video_id) {
                     return $matches[0];
                 }
 
-                return $this->render_placeholder($video_id, $this->extract_title_from_html($matches[0]));
+                return $this->render_placeholder($video_id, $this->extract_title_from_html($matches[0]), $this->extract_start_time($url));
             },
             $content
         ) ?: $content;
@@ -414,6 +436,15 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         }
 
         foreach (array_slice($this->get_video_ids_for_post_content($post->post_content), 0, 10) as $video_id) {
+            if (!$this->thumbnail_exists($video_id) && !wp_next_scheduled('plve_generate_thumbnail', [$video_id])) {
+                wp_schedule_single_event(time() + 1, 'plve_generate_thumbnail', [$video_id]);
+            }
+        }
+    }
+
+    public function generate_thumbnail(string $video_id): void {
+        $video_id = $this->sanitize_video_id($video_id);
+        if ($video_id) {
             $this->get_local_thumbnail($video_id);
         }
     }
@@ -566,16 +597,9 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return $result;
     }
 
-    private function render_placeholder(string $video_id, string $title = ''): string {
+    private function render_placeholder(string $video_id, string $title = '', int $start = 0): string {
         $settings = $this->settings();
         $thumb = $this->thumbnail_exists($video_id) ? $this->thumbnail_file($video_id) : null;
-
-        if (!$thumb) {
-            // Never download during a visitor render: mark the ID as pending so the
-            // frontend can fetch it via AJAX, and show the CSS fallback meanwhile.
-            // Long TTL so placeholders served from page caches can still hydrate.
-            set_transient($this->pending_thumbnail_transient_key($video_id), 1, DAY_IN_SECONDS);
-        }
 
         if ($title) {
             /* translators: %s: video title. */
@@ -586,7 +610,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
         ob_start();
         ?>
-        <div class="<?php echo esc_attr($thumb ? 'plve-video' : 'plve-video plve-video--no-thumb'); ?>" data-plve-video-id="<?php echo esc_attr($video_id); ?>" data-plve-autoplay="<?php echo $settings['autoplay'] ? '1' : '0'; ?>">
+        <div class="<?php echo esc_attr($thumb ? 'plve-video' : 'plve-video plve-video--no-thumb'); ?>" data-plve-video-id="<?php echo esc_attr($video_id); ?>" data-plve-autoplay="<?php echo $settings['autoplay'] ? '1' : '0'; ?>" data-plve-start="<?php echo esc_attr((string) $start); ?>" data-plve-thumbnail-token="<?php echo esc_attr(wp_hash('plve_thumbnail|' . $video_id)); ?>">
             <button class="plve-video__button" type="button" aria-label="<?php echo esc_attr($label); ?>">
                 <?php if ($thumb) : ?>
                     <img class="plve-video__thumb" src="<?php echo esc_url($thumb['url']); ?>" alt="" loading="lazy" decoding="async">
@@ -605,15 +629,17 @@ final class PLVE_Privacy_Lite_Video_Embeds {
     }
 
     public function handle_thumbnail_request(): void {
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only endpoint; cached pages cannot carry fresh nonces. Requests are gated by a render-time transient and the response contains no private data.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public endpoint authorized by an ID-specific signature that remains valid on cached pages.
         $video_id = isset($_GET['video_id']) ? $this->sanitize_video_id(sanitize_text_field((string) wp_unslash($_GET['video_id']))) : '';
         if (!$video_id) {
             wp_send_json_error(null, 400);
         }
 
-        // Only download IDs a placeholder actually rendered, so the public
-        // endpoint cannot be used to cache arbitrary videos.
-        if (!$this->thumbnail_exists($video_id) && !get_transient($this->pending_thumbnail_transient_key($video_id))) {
+        // Keep accepting pending markers for pages rendered before signed tokens.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID-specific signature is verified below instead of an expiring nonce on cached pages.
+        $token = isset($_GET['token']) && is_string($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
+        $authorized = hash_equals(wp_hash('plve_thumbnail|' . $video_id), $token);
+        if (!$this->thumbnail_exists($video_id) && !$authorized && !get_transient($this->pending_thumbnail_transient_key($video_id))) {
             wp_send_json_error(null, 403);
         }
 
@@ -748,21 +774,31 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
         $value = html_entity_decode($value, ENT_QUOTES, get_bloginfo('charset') ?: 'UTF-8');
         $video_ids = [];
-        $patterns = [
-            '#youtu\.be/([A-Za-z0-9_-]{6,20})#i',
-            '#youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{6,20})#i',
-            '#youtube(?:-nocookie)?\.com/shorts/([A-Za-z0-9_-]{6,20})#i',
-            '#[?&]v=([A-Za-z0-9_-]{6,20})#i',
-        ];
-
-        foreach ($patterns as $pattern) {
-            if (preg_match_all($pattern, $value, $matches)) {
-                foreach ($matches[1] as $match) {
-                    $video_id = $this->sanitize_video_id($match);
-                    if ($video_id) {
-                        $video_ids[] = $video_id;
-                    }
+        // Match complete URLs so a YouTube-looking path on another host is ignored.
+        preg_match_all('#(?:https?:)?//[^\s<>"\']+|(?<![\w./@-])(?:(?:www|m|music)\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be)/[^\s<>"\']+#i', $value, $urls);
+        foreach ($urls[0] as $url) {
+            if (0 === strpos($url, '//')) {
+                $url = 'https:' . $url;
+            } elseif (!preg_match('#^https?://#i', $url)) {
+                $url = 'https://' . $url;
+            }
+            $parts = wp_parse_url(rtrim($url, '.,;!)]}'));
+            $host = strtolower($parts['host'] ?? '');
+            $path = explode('/', trim($parts['path'] ?? '', '/'));
+            $video_id = '';
+            if ('youtu.be' === $host || 'www.youtu.be' === $host) {
+                $video_id = $path[0] ?? '';
+            } elseif (preg_match('/(^|\.)youtube(?:-nocookie)?\.com$/', $host)) {
+                if ('watch' === ($path[0] ?? '')) {
+                    parse_str($parts['query'] ?? '', $query);
+                    $video_id = $query['v'] ?? '';
+                } elseif (in_array($path[0] ?? '', ['embed', 'shorts', 'live', 'v'], true)) {
+                    $video_id = $path[1] ?? '';
                 }
+            }
+            $video_id = is_string($video_id) ? $this->sanitize_video_id($video_id) : '';
+            if ($video_id) {
+                $video_ids[] = $video_id;
             }
         }
 
@@ -772,6 +808,37 @@ final class PLVE_Privacy_Lite_Video_Embeds {
     private function extract_video_id(string $value): string {
         $video_ids = $this->extract_video_ids($value);
         return $video_ids[0] ?? '';
+    }
+
+    private function extract_start_time(string $value): int {
+        $src = $this->extract_iframe_src($value);
+        if ($src) {
+            $value = $src;
+        }
+
+        $value = html_entity_decode($value, ENT_QUOTES, get_bloginfo('charset') ?: 'UTF-8');
+        parse_str((string) wp_parse_url($value, PHP_URL_QUERY), $query);
+        parse_str((string) wp_parse_url($value, PHP_URL_FRAGMENT), $fragment);
+        $time = $query['start'] ?? $query['t'] ?? $fragment['t'] ?? '';
+        if (!is_string($time)) {
+            return 0;
+        }
+        if (ctype_digit($time)) {
+            return (int) $time;
+        }
+        if (preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/', $time, $parts)) {
+            return (int) min(PHP_INT_MAX, (int) ($parts[1] ?? 0) * 3600 + (int) ($parts[2] ?? 0) * 60 + (int) ($parts[3] ?? 0));
+        }
+
+        return 0;
+    }
+
+    private function extract_iframe_src(string $html): string {
+        if (!preg_match('#<iframe\b((?:[^>"\']|"[^"]*"|\'[^\']*\')*)>#i', $html, $iframe)) {
+            return '';
+        }
+        $attributes = wp_kses_hair($iframe[1], wp_allowed_protocols());
+        return $attributes['src']['value'] ?? '';
     }
 
     private function sanitize_video_id(string $video_id): string {
