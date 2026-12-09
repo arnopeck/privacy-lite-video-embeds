@@ -1,23 +1,6 @@
-# Privacy Lite Video Embeds for YouTube
+# Privacy Lite Video Embeds for YouTube and Vimeo
 
-Privacy Lite Video Embeds for YouTube replaces YouTube embeds with lightweight local placeholders.
-
-**Fast video embeds for YouTube. Nothing loads until click.**
-
-The goal is simple: before the visitor clicks, the page should not load YouTube/Google resources in the browser.
-
-> Trademark note: this is a third-party plugin and is not affiliated with, endorsed by, or sponsored by YouTube or Google.
-
-Before click, the frontend loads only local resources from the site:
-
-- local HTML markup;
-- local CSS from the plugin;
-- local JavaScript from the plugin;
-- locally cached video thumbnail, when available.
-
-The YouTube player is created only after user interaction and uses `https://www.youtube-nocookie.com/embed/`.
-
-> Important: this plugin is a technical privacy/performance aid. It does not constitute legal advice and does not by itself guarantee compliance with privacy laws. Site owners remain responsible for their own privacy notices, consent setup, and legal assessment.
+Show a local thumbnail for YouTube and Vimeo videos. The player loads after the visitor clicks or activates the play button with the keyboard.
 
 ## Requirements
 
@@ -26,17 +9,18 @@ The YouTube player is created only after user interaction and uses `https://www.
 
 ## Features
 
-- Replaces Gutenberg YouTube embed blocks.
-- Optional replacement scope for all YouTube videos found in post content.
+- Independent switches for YouTube and Vimeo, both enabled by default.
+- Replaces Gutenberg embed blocks for the enabled platforms.
+- Optional replacement scope for all supported videos found in post content.
 - Replaces classic oEmbed output when scope is set to “All”.
-- Replaces manually pasted YouTube iframes when scope is set to “All”.
-- Downloads YouTube thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
+- Replaces manually pasted video iframes when scope is set to “All”.
+- Downloads thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
 - Pre-generates local thumbnails when a post is saved, where possible.
 - Avoids repeated failed thumbnail downloads for 12 hours.
 - Serves thumbnails locally from `/wp-content/uploads/privacy-lite-video-embeds/`.
 - Falls back to a local CSS placeholder when no thumbnail can be downloaded.
-- Loads YouTube only after click.
-- Uses the privacy-enhanced `youtube-nocookie.com` embed domain.
+- Loads the chosen player after a click or keyboard activation.
+- Uses YouTube’s privacy-enhanced domain and Vimeo’s Do Not Track mode. Vimeo unlisted links retain their privacy hash.
 - Optional consent/privacy text in the placeholder.
 - Optional autoplay after click.
 - Customizable overlay play button color.
@@ -59,9 +43,11 @@ Go to:
 
 Available options:
 
+- **Video platforms**
+  - Enable or disable YouTube and Vimeo independently. Disabled platforms use their original embeds.
 - **Replacement scope**
-  - Only Gutenberg YouTube embed blocks
-  - All YouTube videos found in content
+  - Only Gutenberg video embed blocks
+  - All supported videos found in content
 - **Consent text**
   - Enable/disable the short message shown in the placeholder
 - **Consent message**
@@ -79,7 +65,7 @@ The settings page includes two tools.
 
 Scans up to 50 published public posts/pages per run and downloads missing local thumbnails. Repeated runs continue from where the previous run stopped, so the whole site can be covered by running the tool multiple times.
 
-This is useful for existing sites with old YouTube embeds already published before installing the plugin.
+Use the scanner to generate thumbnails for embeds published before installation.
 
 ### Clear local thumbnail cache
 
@@ -93,15 +79,15 @@ After clearing, thumbnails are regenerated when content is scanned, saved, or vi
 
 ## Thumbnail handling
 
-The plugin does not print remote YouTube thumbnails in the frontend.
+The plugin does not print remote thumbnails in the frontend.
 
-When a YouTube video is found and no local thumbnail exists yet, the placeholder first shows a local CSS fallback and the thumbnail is downloaded server-side in the background, triggered by a same-site AJAX request from the placeholder. The download never blocks the page render. The thumbnail is saved locally in:
+When a supported video is found and no local thumbnail exists yet, the placeholder first shows a local CSS fallback and the thumbnail is downloaded server-side in the background, triggered by a same-site AJAX request from the placeholder. The download never blocks the page render. The thumbnail is saved locally in:
 
 `wp-content/uploads/privacy-lite-video-embeds/`
 
 and appears automatically once ready; subsequent visits serve it directly.
 
-It tries, in order:
+For Vimeo, the server obtains the thumbnail URL through oEmbed. For YouTube, it tries these sizes in order.
 
 1. `maxresdefault.jpg`
 2. `sddefault.jpg`
@@ -115,45 +101,27 @@ When a post is saved, the plugin also scans the content and queues missing thumb
 
 ## External services
 
-This plugin works with YouTube embeds.
+YouTube: the site server can request a thumbnail from `img.youtube.com` and save it in WordPress uploads. When the visitor activates a YouTube placeholder, the browser loads a player from `www.youtube-nocookie.com`. [YouTube terms](https://www.youtube.com/t/terms) and [Google privacy policy](https://policies.google.com/privacy).
 
-The plugin may contact `img.youtube.com` server-side to download and cache video thumbnails locally. This happens from the website server, not from the visitor browser.
-
-The visitor browser loads the YouTube player only after the visitor clicks the local placeholder. After click, the iframe is created using `youtube-nocookie.com`.
+Vimeo: the site server sends the video URL, including its privacy hash for an unlisted video, to Vimeo's oEmbed service at `vimeo.com/api/oembed.json` and downloads the thumbnail from `i.vimeocdn.com`. When the visitor activates the placeholder, the browser connects to `player.vimeo.com` with `dnt=1`. Vimeo can still set essential cookies and receive existing cookies. [Vimeo player cookies](https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies), [terms](https://vimeo.com/terms) and [privacy policy](https://vimeo.com/privacy).
 
 No account or API key is required.
 
-## Privacy behavior
+The plugin includes suggested wording in the WordPress privacy policy guide. Site owners remain responsible for their own notices and consent setup. This is an independent plugin without affiliation with YouTube, Google or Vimeo.
 
-This plugin is designed to avoid frontend requests to YouTube before user interaction.
+## Verify privacy and playback
 
-The server may contact `img.youtube.com` to download and cache the thumbnail locally. This happens server-side, not in the visitor's browser.
+1. Open a WordPress page containing an enabled embed over HTTPS. On a local development domain, use a certificate trusted by your test browser.
+2. Open the browser’s Network panel, clear the log and reload. The thumbnail should come from your WordPress uploads directory when cached. The placeholder should make no browser requests to the video provider.
+3. Click the play button or focus it with Tab and press Enter. For Vimeo, check that the new iframe uses `player.vimeo.com` with `dnt=1`. For YouTube, check for `youtube-nocookie.com`.
+4. With autoplay enabled, check that the picture and elapsed time advance. With autoplay disabled, start playback using the player’s own controls. If the embed specifies a start time, check that playback begins there.
 
-After click, the plugin creates an iframe using:
-
-`https://www.youtube-nocookie.com/embed/VIDEO_ID`
-
-The plugin also adds suggested wording to WordPress privacy policy guide so site owners can adapt their policy text.
-
-## Trademark note
-
-This is a third-party plugin and is not affiliated with, endorsed by, or sponsored by YouTube or Google.
-
-## How to test privacy behavior
-
-Open a page containing a YouTube embed and use your browser DevTools.
-
-1. Open DevTools > Network.
-2. Enable Preserve log if useful.
-3. Reload the page.
-4. Before clicking the placeholder, check that this plugin has not initiated third-party video player requests from the visitor browser.
-5. Click the placeholder.
-6. Confirm that the iframe is created and loads from `youtube-nocookie.com`.
+Some Vimeo streams are encrypted. Chrome needs a secure context for encrypted playback, including the WordPress page that contains the iframe. A custom local domain served over HTTP can show a working thumbnail and player controls while the video stays at the first frame. Open the same page over HTTPS to check. [Encrypted Media Extensions on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/requestMediaKeySystemAccess)
 
 ## Installation
 
 1. Upload the plugin folder to `wp-content/plugins/privacy-lite-video-embeds/`.
-2. Activate **Privacy Lite Video Embeds for YouTube** in WordPress.
+2. Activate **Privacy Lite Video Embeds for YouTube and Vimeo** in WordPress.
 3. Configure the options under `Settings > Privacy Lite Video`.
 4. For existing sites, run the thumbnail scanner once or more from the settings page.
 
@@ -169,6 +137,7 @@ readme.txt
 README.md
 LICENSE.txt
 uninstall.php
+includes/class-plve-vimeo.php
 assets/
   coffee-love-icon.svg
   privacy-lite-video-embeds.css
@@ -183,7 +152,7 @@ A translation template is included in `/languages/`. Translations can be provide
 
 ## License
 
-Privacy Lite Video Embeds for YouTube is licensed under the GNU General Public License v2.0 or later (`GPL-2.0-or-later`).
+Privacy Lite Video Embeds for YouTube and Vimeo is licensed under the GNU General Public License v2.0 or later (`GPL-2.0-or-later`).
 
 The same GPL-compatible licensing approach applies to the plugin code, included local assets, and WordPress.org assets created for this project, unless a specific file states otherwise.
 

@@ -1,8 +1,10 @@
 # Changelog
 
-## Planned for next release
+## 1.1.0 (unreleased)
 
+- Add independent YouTube and Vimeo switches to the settings page. Both platforms are enabled by default.
 - Add Vimeo support with locally cached thumbnails, no browser requests to Vimeo before click, and a click-to-load player using `dnt=1`. Preserve the `h` hash for unlisted videos.
+- Document how to verify playback in Chrome over HTTPS, including keyboard activation and video start times.
 - Explain that Vimeo's DNT mode can still use essential security cookies and receive existing Vimeo cookies. See [Vimeo player cookies](https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies/).
 
 ## 1.0.6

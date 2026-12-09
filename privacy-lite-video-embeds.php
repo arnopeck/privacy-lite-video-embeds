@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Privacy Lite Video Embeds for YouTube
+ * Plugin Name: Privacy Lite Video Embeds for YouTube and Vimeo
  * Plugin URI: https://github.com/arnopeck/privacy-lite-video-embeds
- * Description: Replaces video embeds from YouTube with local thumbnails and loads the youtube-nocookie player only after user interaction.
- * Version: 1.0.6
+ * Description: Shows local thumbnails for YouTube and Vimeo embeds. Loads the privacy-enhanced YouTube player or Vimeo with Do Not Track after a click.
+ * Version: 1.1.0
  * Author: Arno Peck
  * Author URI: https://github.com/arnopeck
  * Text Domain: privacy-lite-video-embeds
@@ -18,8 +18,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/includes/class-plve-vimeo.php';
+
 final class PLVE_Privacy_Lite_Video_Embeds {
-    private const VERSION = '1.0.6';
+    private const VERSION = '1.1.0';
     private const OPTION_NAME = 'plve_settings';
     private const FAILED_KEYS_OPTION = 'plve_failed_thumbnail_keys';
     private const SCAN_OFFSET_OPTION = 'plve_scan_offset';
@@ -76,10 +78,15 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return;
         }
 
+        $settings = $this->settings();
+        if (!$settings['youtube_enabled'] && !$settings['vimeo_enabled']) {
+            return;
+        }
+
         wp_enqueue_style('privacy-lite-video-embeds', plugins_url('assets/privacy-lite-video-embeds.css', __FILE__), [], self::VERSION);
         wp_add_inline_style(
             'privacy-lite-video-embeds',
-            '.plve-video{--plve-play-color:' . esc_html($this->settings()['play_button_color']) . ';}'
+            '.plve-video{--plve-play-color:' . esc_html($settings['play_button_color']) . ';}'
         );
         wp_enqueue_script('privacy-lite-video-embeds', plugins_url('assets/privacy-lite-video-embeds.js', __FILE__), [], self::VERSION, true);
         wp_add_inline_script(
@@ -125,11 +132,12 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             'plve_main_section',
             __('Click-to-load video embeds', 'privacy-lite-video-embeds'),
             function (): void {
-                echo '<p>' . esc_html__('Replace video embeds from YouTube with local thumbnails and load the video player only after click.', 'privacy-lite-video-embeds') . '</p>';
+                echo '<p>' . esc_html__('Choose which video platforms use local thumbnails and click-to-load players.', 'privacy-lite-video-embeds') . '</p>';
             },
             'plve_settings'
         );
 
+        add_settings_field('providers', __('Video platforms', 'privacy-lite-video-embeds'), [$this, 'render_providers_field'], 'plve_settings', 'plve_main_section');
         add_settings_field('scope', __('Replacement scope', 'privacy-lite-video-embeds'), [$this, 'render_scope_field'], 'plve_settings', 'plve_main_section');
         add_settings_field('show_consent_text', __('Consent text', 'privacy-lite-video-embeds'), [$this, 'render_consent_toggle_field'], 'plve_settings', 'plve_main_section');
         add_settings_field('consent_text', __('Consent message', 'privacy-lite-video-embeds'), [$this, 'render_consent_text_field'], 'plve_settings', 'plve_main_section');
@@ -144,17 +152,17 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
         $content = wp_kses_post(
             __(
-                'This site uses Privacy Lite Video Embeds for YouTube to display YouTube videos with a local placeholder. Before a visitor clicks a video placeholder, the visitor browser does not load the YouTube player or remote YouTube thumbnails. If the visitor chooses to play a video, the YouTube player is loaded from the privacy-enhanced youtube-nocookie.com domain and YouTube/Google may process data according to their own terms and privacy policy.',
+                'This site uses local placeholders for enabled YouTube or Vimeo embeds. Thumbnails can be requested by our server and cached locally. After you click, your browser connects to the selected provider. YouTube uses its privacy-enhanced player. Vimeo uses Do Not Track but may still use essential cookies and receive existing cookies.',
                 'privacy-lite-video-embeds'
             )
         );
 
-        wp_add_privacy_policy_content('Privacy Lite Video Embeds for YouTube', wpautop($content));
+        wp_add_privacy_policy_content('Privacy Lite Video Embeds for YouTube and Vimeo', wpautop($content));
     }
 
     public function add_settings_page(): void {
         add_options_page(
-            __('Privacy Lite Video Embeds for YouTube', 'privacy-lite-video-embeds'),
+            __('Privacy Lite Video Embeds for YouTube and Vimeo', 'privacy-lite-video-embeds'),
             __('Privacy Lite Video', 'privacy-lite-video-embeds'),
             'manage_options',
             'privacy-lite-video-embeds',
@@ -169,16 +177,16 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         ?>
         <div class="wrap">
             <div style="max-width:1120px; margin-bottom:16px;">
-                <h1 style="margin:0 0 6px;"><?php echo esc_html__('Privacy Lite Video Embeds for YouTube', 'privacy-lite-video-embeds'); ?></h1>
-                <p style="margin:0; color:#646970; font-size:14px;"><?php echo esc_html__('Fast video embeds for YouTube. Nothing loads until click.', 'privacy-lite-video-embeds'); ?></p>
+                <h1 style="margin:0 0 6px;"><?php echo esc_html__('Privacy Lite Video Embeds for YouTube and Vimeo', 'privacy-lite-video-embeds'); ?></h1>
+                <p style="margin:0; color:#646970; font-size:14px;"><?php echo esc_html__('Click-to-load players for YouTube and Vimeo.', 'privacy-lite-video-embeds'); ?></p>
             </div>
 
             <?php $this->render_admin_tool_notice(); ?>
 
             <div class="notice notice-info inline" style="max-width:1120px; margin-top:0;">
                 <p><strong><?php echo esc_html__('Privacy behavior', 'privacy-lite-video-embeds'); ?></strong></p>
-                <p><?php echo esc_html__('Before click, the frontend loads only local HTML, CSS, JavaScript and locally cached thumbnails. YouTube is loaded from youtube-nocookie.com only after the visitor clicks the placeholder.', 'privacy-lite-video-embeds'); ?></p>
-                <p><?php echo esc_html__('To verify this, open your browser Network panel and reload a page with a YouTube embed: before the click there should be no third-party video player requests initiated by this plugin.', 'privacy-lite-video-embeds'); ?></p>
+                <p><?php echo esc_html__('Enabled players load after a click. YouTube uses youtube-nocookie.com. Vimeo uses Do Not Track (DNT) and may still use essential cookies.', 'privacy-lite-video-embeds'); ?></p>
+                <p><?php echo esc_html__('To verify this, open your browser Network panel and reload a page with an enabled video embed: before the click there should be no third-party video player requests initiated by this plugin.', 'privacy-lite-video-embeds'); ?></p>
             </div>
 
             <div style="max-width:1120px; margin:12px 0 18px; display:flex; justify-content:flex-end;">
@@ -196,7 +204,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             <hr style="max-width:1120px; margin:26px 0 16px;">
             <div style="max-width:1120px;">
                 <h2><?php echo esc_html__('Thumbnail tools', 'privacy-lite-video-embeds'); ?></h2>
-                <p><?php echo esc_html__('Use these tools for existing content, troubleshooting, or after changing many YouTube embeds.', 'privacy-lite-video-embeds'); ?></p>
+                <p><?php echo esc_html__('Use these tools for existing content, troubleshooting, or after changing video embeds.', 'privacy-lite-video-embeds'); ?></p>
 
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin-bottom:1em;">
                     <input type="hidden" name="action" value="plve_scan_thumbnails">
@@ -223,7 +231,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
                         'submit',
                         false,
                         [
-                            'onclick' => "return confirm('" . esc_js(__('Delete all locally cached YouTube thumbnails?', 'privacy-lite-video-embeds')) . "');",
+                            'onclick' => "return confirm('" . esc_js(__('Delete all locally cached video thumbnails?', 'privacy-lite-video-embeds')) . "');",
                         ]
                     );
                     ?>
@@ -234,14 +242,28 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         <?php
     }
 
+    public function render_providers_field(): void {
+        $settings = $this->settings();
+        foreach (['youtube' => 'YouTube', 'vimeo' => 'Vimeo'] as $provider => $label) {
+            $key = $provider . '_enabled';
+            ?>
+            <label>
+                <input type="checkbox" role="switch" name="<?php echo esc_attr(self::OPTION_NAME . '[' . $key . ']'); ?>" value="1" <?php checked($settings[$key]); ?>>
+                <?php echo esc_html($label); ?>
+            </label><br>
+            <?php
+        }
+        echo '<p class="description">' . esc_html__('Enable click-to-load for each platform. Disabled platforms use their original embeds.', 'privacy-lite-video-embeds') . '</p>';
+    }
+
     public function render_scope_field(): void {
         $settings = $this->settings();
         ?>
         <select name="<?php echo esc_attr(self::OPTION_NAME); ?>[scope]">
-            <option value="gutenberg" <?php selected($settings['scope'], 'gutenberg'); ?>><?php echo esc_html__('Only Gutenberg YouTube embed blocks', 'privacy-lite-video-embeds'); ?></option>
-            <option value="all" <?php selected($settings['scope'], 'all'); ?>><?php echo esc_html__('All YouTube videos found in content', 'privacy-lite-video-embeds'); ?></option>
+            <option value="gutenberg" <?php selected($settings['scope'], 'gutenberg'); ?>><?php echo esc_html__('Only Gutenberg video embed blocks', 'privacy-lite-video-embeds'); ?></option>
+            <option value="all" <?php selected($settings['scope'], 'all'); ?>><?php echo esc_html__('All supported videos in content', 'privacy-lite-video-embeds'); ?></option>
         </select>
-        <p class="description"><?php echo esc_html__('Use “All” to also replace classic oEmbeds and manually pasted YouTube iframes.', 'privacy-lite-video-embeds'); ?></p>
+        <p class="description"><?php echo esc_html__('Use “All” to also replace classic oEmbeds and manually pasted video iframes.', 'privacy-lite-video-embeds'); ?></p>
         <?php
     }
 
@@ -295,6 +317,8 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         $play_button_color = isset($input['play_button_color']) && is_scalar($input['play_button_color']) ? sanitize_hex_color((string) $input['play_button_color']) : '';
 
         return [
+            'youtube_enabled' => !empty($input['youtube_enabled']),
+            'vimeo_enabled' => !empty($input['vimeo_enabled']),
             'scope' => $scope,
             'show_consent_text' => !empty($input['show_consent_text']),
             'consent_text' => isset($input['consent_text']) && is_scalar($input['consent_text']) ? sanitize_textarea_field((string) $input['consent_text']) : $defaults['consent_text'],
@@ -362,10 +386,10 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         $provider = isset($attrs['providerNameSlug']) ? sanitize_key((string) $attrs['providerNameSlug']) : '';
         $url = isset($attrs['url']) ? (string) $attrs['url'] : '';
 
-        if ('' === $url && 'youtube' === $provider) {
+        if ('' === $url && in_array($provider, ['youtube', 'vimeo'], true)) {
             $url = $this->extract_iframe_src($block_content);
         }
-        $embed = $this->parse_youtube_url($url);
+        $embed = $this->parse_enabled_embed($url);
         if (!$embed) {
             return $block_content;
         }
@@ -396,7 +420,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return $html;
         }
 
-        $embed = $this->parse_youtube_url($url);
+        $embed = $this->parse_enabled_embed($url);
         if (!$embed) {
             return $html;
         }
@@ -418,20 +442,31 @@ final class PLVE_Privacy_Lite_Video_Embeds {
     }
 
     public function filter_content_iframes(string $content): string {
-        if (is_admin() || is_feed() || 'all' !== $this->settings()['scope'] || false === stripos($content, 'youtu')) {
+        if (is_admin() || is_feed() || 'all' !== $this->settings()['scope'] || (false === stripos($content, 'youtu') && false === stripos($content, 'vimeo'))) {
             return $content;
         }
 
+        // A pasted Vimeo embed may wrap the iframe in a padded div and append its player SDK.
+        $sdk = '<script\b[^>]*\s+src\s*=\s*(?<quote>["\'])(?:https:)?//player\.vimeo\.com/api/player\.js\k<quote>[^>]*>\s*</script\s*>';
+        $pattern = '~(?<parent><div\b[^>]*>\s*)?(?<iframe><iframe\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>.*?</iframe\s*>)'
+            . '(?<closing>\s*</div\s*>)?(?<sdk>\s*(?:<br\s*/?>\s*)?(?<paragraph><p>\s*)?' . $sdk . '(?(paragraph)\s*</p>))?~is';
         return preg_replace_callback(
-            '#<iframe\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>.*?</iframe\s*>#is',
+            $pattern,
             function (array $matches): string {
-                $url = $this->extract_iframe_src($matches[0]);
-                $embed = $this->parse_youtube_url($url);
+                $url = $this->extract_iframe_src($matches['iframe']);
+                $embed = $this->parse_enabled_embed($url);
                 if (!$embed) {
                     return $matches[0];
                 }
 
-                return $this->render_placeholder($embed, $this->extract_title_from_html($matches[0]), $this->extract_start_time($url));
+                $parent = $matches['parent'];
+                $closing = $matches['closing'] ?? '';
+                $vimeo = 'vimeo' === $embed['provider'];
+                $fill = $vimeo && $closing && preg_match('~\bstyle\s*=\s*(["\'])(.*?)\1~is', $parent, $style)
+                    && preg_match('~(?:^|;)\s*position\s*:\s*relative\b~i', $style[2])
+                    && preg_match('~(?:^|;)\s*padding(?:-top|-bottom)?\s*:\s*[\d.]+%~i', $style[2]);
+                $placeholder = $this->render_placeholder($embed, $this->extract_title_from_html($matches['iframe']), $this->extract_start_time($url), $fill);
+                return $parent . $placeholder . $closing . ($vimeo ? '' : ($matches['sdk'] ?? ''));
             },
             $content
         ) ?: $content;
@@ -444,17 +479,16 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return;
         }
 
-        foreach (array_slice($this->get_video_ids_for_post_content($post->post_content), 0, 10) as $video_id) {
-            if (!$this->thumbnail_exists($video_id) && !wp_next_scheduled('plve_generate_thumbnail', [$video_id])) {
-                wp_schedule_single_event(time() + 1, 'plve_generate_thumbnail', [$video_id]);
+        foreach (array_slice($this->thumbnail_keys_for_content($post->post_content), 0, 10) as $key) {
+            if (!$this->thumbnail_exists($key) && !wp_next_scheduled('plve_generate_thumbnail', [$key])) {
+                wp_schedule_single_event(time() + 1, 'plve_generate_thumbnail', [$key]);
             }
         }
     }
 
-    public function generate_thumbnail(string $video_id): void {
-        $video_id = $this->sanitize_video_id($video_id);
-        if ($video_id) {
-            $this->get_local_thumbnail($video_id);
+    public function generate_thumbnail(string $key): void {
+        if ($this->valid_thumbnail_key($key) && $this->thumbnail_enabled($key)) {
+            $this->get_local_thumbnail($key);
         }
     }
 
@@ -569,7 +603,6 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             'no_found_rows' => true,
             'orderby' => 'ID',
             'order' => 'ASC',
-            's' => 'youtu',
         ]);
 
         foreach ($query->posts as $post_id) {
@@ -579,16 +612,16 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             }
 
             $result['posts_scanned']++;
-            $video_ids = $this->get_video_ids_for_post_content($post->post_content);
-            $result['videos_found'] += count($video_ids);
+            $keys = $this->thumbnail_keys_for_content($post->post_content);
+            $result['videos_found'] += count($keys);
 
-            foreach ($video_ids as $video_id) {
-                if ($this->thumbnail_exists($video_id)) {
+            foreach ($keys as $key) {
+                if ($this->thumbnail_exists($key)) {
                     $result['existing']++;
                     continue;
                 }
 
-                if ($this->get_local_thumbnail($video_id)) {
+                if ($this->get_local_thumbnail($key)) {
                     $result['generated']++;
                 } else {
                     $result['failed']++;
@@ -606,23 +639,33 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return $result;
     }
 
-    private function render_placeholder(array $embed, string $title = '', int $start = 0): string {
+    private function render_placeholder(array $embed, string $title = '', int $start = 0, bool $fill = false): string {
         $settings = $this->settings();
         $video_id = $embed['video_id'];
-        $thumb = $this->thumbnail_exists($video_id) ? $this->thumbnail_file($video_id) : null;
+        $key = $this->thumbnail_key($embed);
+        $thumb = $this->thumbnail_exists($key) ? $this->thumbnail_file($key) : null;
 
         if ($title) {
             /* translators: %s: video title. */
             $label = sprintf(__('Play video: %s', 'privacy-lite-video-embeds'), $title);
         } else {
-            $label = __('Play YouTube video', 'privacy-lite-video-embeds');
+            $label = 'vimeo' === $embed['provider'] ? __('Play Vimeo video', 'privacy-lite-video-embeds') : __('Play YouTube video', 'privacy-lite-video-embeds');
+        }
+
+        $consent = $settings['consent_text'];
+        if ('vimeo' === $embed['provider'] && in_array($consent, [
+            'The video is loaded from YouTube only after your click.',
+            __('The video is loaded from YouTube only after your click.', 'privacy-lite-video-embeds'),
+        ], true)) {
+            $consent = __('The video player loads only after your click.', 'privacy-lite-video-embeds');
         }
 
         ob_start();
         ?>
-        <div class="<?php echo esc_attr($thumb ? 'plve-video' : 'plve-video plve-video--no-thumb'); ?>" data-plve-video-id="<?php echo esc_attr($video_id); ?>" data-plve-autoplay="<?php echo $settings['autoplay'] ? '1' : '0'; ?>" data-plve-start="<?php echo esc_attr((string) $start); ?>"
-            <?php if ($embed['list']) : ?>data-plve-list="<?php echo esc_attr($embed['list']); ?>" data-plve-index="<?php echo esc_attr($embed['index']); ?>"<?php endif; ?>
-            <?php if ($video_id) : ?>data-plve-thumbnail-token="<?php echo esc_attr(wp_hash('plve_thumbnail|' . $video_id)); ?>"<?php endif; ?>>
+        <div class="<?php echo esc_attr('plve-video' . ($thumb ? '' : ' plve-video--no-thumb') . ($fill ? ' plve-video--fill' : '')); ?>" data-plve-provider="<?php echo esc_attr($embed['provider']); ?>" data-plve-video-id="<?php echo esc_attr($video_id); ?>" data-plve-autoplay="<?php echo $settings['autoplay'] ? '1' : '0'; ?>" data-plve-start="<?php echo esc_attr((string) $start); ?>"
+            <?php if (!empty($embed['list'])) : ?>data-plve-list="<?php echo esc_attr($embed['list']); ?>" data-plve-index="<?php echo esc_attr($embed['index']); ?>"<?php endif; ?>
+            <?php if ('vimeo' === $embed['provider']) : ?>data-plve-thumbnail-key="<?php echo esc_attr($key); ?>" data-plve-hash="<?php echo esc_attr($embed['hash']); ?>"<?php endif; ?>
+            <?php if ($key) : ?>data-plve-thumbnail-token="<?php echo esc_attr(wp_hash('plve_thumbnail|' . $key)); ?>"<?php endif; ?>>
             <button class="plve-video__button" type="button" aria-label="<?php echo esc_attr($label); ?>">
                 <?php if ($thumb) : ?>
                     <img class="plve-video__thumb" src="<?php echo esc_url($thumb['url']); ?>" alt="" loading="lazy" decoding="async">
@@ -631,8 +674,8 @@ final class PLVE_Privacy_Lite_Video_Embeds {
                 <?php endif; ?>
                 <span class="plve-video__overlay" aria-hidden="true"></span>
                 <span class="plve-video__play" aria-hidden="true"></span>
-                <?php if (!empty($settings['show_consent_text']) && '' !== trim($settings['consent_text'])) : ?>
-                    <span class="plve-video__consent"><?php echo esc_html($settings['consent_text']); ?></span>
+                <?php if (!empty($settings['show_consent_text']) && '' !== trim($consent)) : ?>
+                    <span class="plve-video__consent"><?php echo esc_html($consent); ?></span>
                 <?php endif; ?>
             </button>
         </div>
@@ -642,20 +685,24 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
     public function handle_thumbnail_request(): void {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public endpoint authorized by an ID-specific signature that remains valid on cached pages.
-        $video_id = isset($_GET['video_id']) ? $this->sanitize_video_id(sanitize_text_field((string) wp_unslash($_GET['video_id']))) : '';
-        if (!$video_id) {
+        $key = isset($_GET['video_id']) && is_string($_GET['video_id']) ? sanitize_text_field(wp_unslash($_GET['video_id'])) : '';
+        if (!$this->valid_thumbnail_key($key)) {
             wp_send_json_error(null, 400);
+        }
+
+        if (!$this->thumbnail_enabled($key)) {
+            wp_send_json_error(null, 403);
         }
 
         // Keep accepting pending markers for pages rendered before signed tokens.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID-specific signature is verified below instead of an expiring nonce on cached pages.
         $token = isset($_GET['token']) && is_string($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
-        $authorized = hash_equals(wp_hash('plve_thumbnail|' . $video_id), $token);
-        if (!$this->thumbnail_exists($video_id) && !$authorized && !get_transient($this->pending_thumbnail_transient_key($video_id))) {
+        $authorized = hash_equals(wp_hash('plve_thumbnail|' . $key), $token);
+        if (!$this->thumbnail_exists($key) && !$authorized && !get_transient($this->pending_thumbnail_transient_key($key))) {
             wp_send_json_error(null, 403);
         }
 
-        $thumb = $this->get_local_thumbnail($video_id);
+        $thumb = $this->get_local_thumbnail($key);
         if (!$thumb) {
             wp_send_json_error(null, 404);
         }
@@ -663,12 +710,12 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         wp_send_json_success(['url' => $thumb['url']]);
     }
 
-    private function pending_thumbnail_transient_key(string $video_id): string {
-        return 'plve_thumb_pending_' . md5($video_id);
+    private function pending_thumbnail_transient_key(string $key): string {
+        return 'plve_thumb_pending_' . md5($key);
     }
 
-    private function get_local_thumbnail(string $video_id): ?array {
-        $file = $this->thumbnail_file($video_id);
+    private function get_local_thumbnail(string $key): ?array {
+        $file = $this->thumbnail_file($key);
         if (!$file) {
             return null;
         }
@@ -677,8 +724,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return $file;
         }
 
-        $video_id = $this->sanitize_video_id($video_id);
-        if (get_transient($this->failed_thumbnail_transient_key($video_id))) {
+        if (get_transient($this->failed_thumbnail_transient_key($key))) {
             return null;
         }
 
@@ -687,23 +733,31 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return null;
         }
 
-        if (!$this->download_thumbnail($video_id, $file['path']) || !is_readable($file['path'])) {
-            $this->set_failed_thumbnail_marker($video_id);
+        if (!$this->download_thumbnail($key, $file['path']) || !is_readable($file['path'])) {
+            $this->set_failed_thumbnail_marker($key);
             return null;
         }
 
-        delete_transient($this->failed_thumbnail_transient_key($video_id));
+        delete_transient($this->failed_thumbnail_transient_key($key));
         return $file;
     }
 
-    private function download_thumbnail(string $video_id, string $destination): bool {
-        foreach (['maxresdefault.jpg', 'sddefault.jpg', 'hqdefault.jpg'] as $candidate) {
+    private function download_thumbnail(string $key, string $destination): bool {
+        if (PLVE_Vimeo::valid_thumbnail_key($key)) {
+            $urls = PLVE_Vimeo::thumbnail_urls($key);
+        } else {
+            $base = 'https://img.youtube.com/vi/' . rawurlencode($key) . '/';
+            $urls = [$base . 'maxresdefault.jpg', $base . 'sddefault.jpg', $base . 'hqdefault.jpg'];
+        }
+        foreach ($urls as $url) {
             $response = wp_safe_remote_get(
-                sprintf('https://img.youtube.com/vi/%s/%s', rawurlencode($video_id), $candidate),
+                $url,
                 [
                     'timeout' => 8,
                     'redirection' => 3,
-                    'user-agent' => 'Privacy Lite Video Embeds for YouTube/' . self::VERSION . '; ' . home_url('/'),
+                    'limit_response_size' => 5 * MB_IN_BYTES,
+                    'headers' => ['Accept' => 'image/jpeg'],
+                    'user-agent' => 'Privacy Lite Video Embeds for YouTube and Vimeo/' . self::VERSION . '; ' . home_url('/'),
                 ]
             );
 
@@ -718,7 +772,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             }
 
             $size = function_exists('getimagesizefromstring') ? @getimagesizefromstring($body) : false;
-            if (!$size || empty($size[0]) || (int) $size[0] < 320) {
+            if (!$size || IMAGETYPE_JPEG !== $size[2] || (int) $size[0] < 320) {
                 continue;
             }
 
@@ -730,13 +784,13 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return false;
     }
 
-    private function set_failed_thumbnail_marker(string $video_id): void {
-        $key = $this->failed_thumbnail_transient_key($video_id);
-        set_transient($key, 1, self::FAILED_THUMB_TTL);
+    private function set_failed_thumbnail_marker(string $key): void {
+        $transient = $this->failed_thumbnail_transient_key($key);
+        set_transient($transient, 1, self::FAILED_THUMB_TTL);
 
         $keys = get_option(self::FAILED_KEYS_OPTION, []);
         $keys = is_array($keys) ? array_map('sanitize_key', $keys) : [];
-        $keys[] = $key;
+        $keys[] = $transient;
         update_option(self::FAILED_KEYS_OPTION, array_values(array_unique($keys)), false);
     }
 
@@ -750,56 +804,56 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         delete_option(self::FAILED_KEYS_OPTION);
     }
 
-    private function get_video_ids_for_post_content(string $content): array {
+    private function thumbnail_keys_for_content(string $content): array {
         if ('gutenberg' === $this->settings()['scope'] && function_exists('parse_blocks')) {
-            return $this->get_video_ids_from_blocks(parse_blocks($content));
+            return $this->thumbnail_keys_from_blocks(parse_blocks($content));
         }
-        return $this->extract_video_ids($content);
+        return $this->thumbnail_keys_from_urls($content);
     }
 
-    private function get_video_ids_from_blocks(array $blocks): array {
-        $video_ids = [];
+    private function thumbnail_keys_from_blocks(array $blocks): array {
+        $keys = [];
 
         foreach ($blocks as $block) {
             if (!empty($block['blockName']) && 'core/embed' === $block['blockName']) {
                 $attrs = isset($block['attrs']) && is_array($block['attrs']) ? $block['attrs'] : [];
                 $url = isset($attrs['url']) ? (string) $attrs['url'] : '';
-                $video_id = $this->parse_youtube_url($url)['video_id'] ?? '';
+                $key = $this->thumbnail_key($this->parse_enabled_embed($url));
 
-                if ($video_id) {
-                    $video_ids[] = $video_id;
+                if ($key) {
+                    $keys[] = $key;
                 }
             }
 
             if (!empty($block['innerBlocks']) && is_array($block['innerBlocks'])) {
-                $video_ids = array_merge($video_ids, $this->get_video_ids_from_blocks($block['innerBlocks']));
+                $keys = array_merge($keys, $this->thumbnail_keys_from_blocks($block['innerBlocks']));
             }
         }
 
-        return array_values(array_unique(array_filter($video_ids)));
+        return array_values(array_unique($keys));
     }
 
-    private function extract_video_ids(string $value): array {
-        if ('' === $value || false === stripos($value, 'youtu')) {
+    private function thumbnail_keys_from_urls(string $value): array {
+        if ('' === $value || (false === stripos($value, 'youtu') && false === stripos($value, 'vimeo'))) {
             return [];
         }
 
         $value = html_entity_decode($value, ENT_QUOTES, get_bloginfo('charset') ?: 'UTF-8');
-        $video_ids = [];
-        // Match complete URLs so a YouTube-looking path on another host is ignored.
-        preg_match_all('#(?:https?:)?//[^\s<>"\']+|(?<![\w./@-])(?:(?:www|m|music)\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be)/[^\s<>"\']+#i', $value, $urls);
+        $keys = [];
+        // Match complete URLs so a video-like path on another host is ignored.
+        preg_match_all('#(?:https?:)?//[^\s<>"\']+|(?<![\w./@-])(?:(?:www|m|music|player)\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/[^\s<>"\']+#i', $value, $urls);
         foreach ($urls[0] as $url) {
-            $video_id = $this->parse_youtube_url(rtrim($url, '.,;!)]}'))['video_id'] ?? '';
-            if ($video_id) {
-                $video_ids[] = $video_id;
+            $key = $this->thumbnail_key($this->parse_enabled_embed(rtrim($url, '.,;!)]}')));
+            if ($key) {
+                $keys[] = $key;
             }
         }
 
-        return array_values(array_unique($video_ids));
+        return array_values(array_unique($keys));
     }
 
     /** Parse one source URL. Only the thumbnail scanner searches through arbitrary content. */
-    private function parse_youtube_url(string $url): ?array {
+    private function parse_enabled_embed(string $url): ?array {
         $url = html_entity_decode(trim($url), ENT_QUOTES, get_bloginfo('charset') ?: 'UTF-8');
         if (0 === strpos($url, '//')) {
             $url = 'https:' . $url;
@@ -810,6 +864,13 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         $host = strtolower($parts['host'] ?? '');
         $path = trim($parts['path'] ?? '', '/');
         parse_str($parts['query'] ?? '', $query);
+        $settings = $this->settings();
+        if (in_array($host, ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'], true)) {
+            return $settings['vimeo_enabled'] ? PLVE_Vimeo::parse($host, $path, $query) : null;
+        }
+        if (!$settings['youtube_enabled']) {
+            return null;
+        }
         $video_id = '';
         $playlist_only = false;
         if ('youtu.be' === $host || 'www.youtu.be' === $host) {
@@ -833,6 +894,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         }
         $index = $query['index'] ?? '';
         return [
+            'provider' => 'youtube',
             'video_id' => $video_id,
             'list' => $list,
             'index' => $list && is_string($index) && ctype_digit($index) ? $index : '',
@@ -875,14 +937,28 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return 'videoseries' !== $video_id && preg_match('/^[A-Za-z0-9_-]{6,20}$/', $video_id) ? $video_id : '';
     }
 
-    private function thumbnail_exists(string $video_id): bool {
-        $file = $this->thumbnail_file($video_id);
+    private function thumbnail_key(?array $embed): string {
+        if (!$embed) {
+            return '';
+        }
+        return 'vimeo' === $embed['provider'] ? PLVE_Vimeo::thumbnail_key($embed['video_id'], $embed['hash']) : $embed['video_id'];
+    }
+
+    private function valid_thumbnail_key(string $key): bool {
+        return PLVE_Vimeo::valid_thumbnail_key($key) || ('' !== $key && $key === $this->sanitize_video_id($key));
+    }
+
+    private function thumbnail_enabled(string $key): bool {
+        return $this->settings()[PLVE_Vimeo::valid_thumbnail_key($key) ? 'vimeo_enabled' : 'youtube_enabled'];
+    }
+
+    private function thumbnail_exists(string $key): bool {
+        $file = $this->thumbnail_file($key);
         return null !== $file && is_readable($file['path']);
     }
 
-    private function thumbnail_file(string $video_id): ?array {
-        $video_id = $this->sanitize_video_id($video_id);
-        if (!$video_id) {
+    private function thumbnail_file(string $key): ?array {
+        if (!$this->valid_thumbnail_key($key)) {
             return null;
         }
 
@@ -891,9 +967,11 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return null;
         }
 
+        // A dot cannot occur in a YouTube ID. Keep old filenames and avoid exposing unlisted hashes.
+        $basename = PLVE_Vimeo::valid_thumbnail_key($key) ? 'vimeo.' . hash('sha256', $key) : $key;
         return [
-            'path' => trailingslashit($upload_dir['basedir']) . self::THUMB_DIR . '/' . $video_id . '.jpg',
-            'url' => trailingslashit($upload_dir['baseurl']) . self::THUMB_DIR . '/' . $video_id . '.jpg',
+            'path' => trailingslashit($upload_dir['basedir']) . self::THUMB_DIR . '/' . $basename . '.jpg',
+            'url' => trailingslashit($upload_dir['baseurl']) . self::THUMB_DIR . '/' . $basename . '.jpg',
         ];
     }
 
@@ -922,8 +1000,8 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return array_values($post_types);
     }
 
-    private function failed_thumbnail_transient_key(string $video_id): string {
-        return 'plve_thumb_fail_' . md5($video_id);
+    private function failed_thumbnail_transient_key(string $key): string {
+        return 'plve_thumb_fail_' . md5($key);
     }
 
     private function extract_title_from_html(string $html): string {
@@ -949,9 +1027,11 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
     private function default_settings(): array {
         return [
+            'youtube_enabled' => true,
+            'vimeo_enabled' => true,
             'scope' => 'all',
             'show_consent_text' => true,
-            'consent_text' => __('The video is loaded from YouTube only after your click.', 'privacy-lite-video-embeds'),
+            'consent_text' => __('The video player loads only after your click.', 'privacy-lite-video-embeds'),
             'autoplay' => true,
             'play_button_color' => self::DEFAULT_PLAY_BUTTON_COLOR,
         ];

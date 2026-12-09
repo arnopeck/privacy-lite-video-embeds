@@ -1,48 +1,33 @@
-=== Privacy Lite Video Embeds for YouTube ===
+=== Privacy Lite Video Embeds for YouTube and Vimeo ===
 Contributors: arnopeck
 Donate link: https://ko-fi.com/luminescenza
-Tags: youtube, embeds, privacy, performance, lazy load
+Tags: youtube, embeds, privacy, performance, vimeo
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Fast video embeds for YouTube. Nothing loads until click.
+Show a local thumbnail for YouTube and Vimeo videos. The player loads after the visitor clicks or activates the play button with the keyboard.
 
 == Description ==
 
-Privacy Lite Video Embeds for YouTube replaces YouTube embeds with lightweight local placeholders.
+Enable YouTube and Vimeo independently under Settings > Privacy Lite Video. Both platforms are enabled by default. Choose Gutenberg embed blocks only or include classic oEmbeds and pasted iframes. Disabled platforms keep their original WordPress embeds.
 
-Fast video embeds for YouTube. Nothing loads until click.
-
-Trademark note: this is a third-party plugin and is not affiliated with, endorsed by, or sponsored by YouTube or Google.
-
-Before the visitor clicks, the frontend loads only local resources from the site:
-
-* local HTML markup;
-* local CSS from the plugin;
-* local JavaScript from the plugin;
-* locally cached video thumbnail, when available.
-
-The YouTube player is created only after user interaction and uses the privacy-enhanced `youtube-nocookie.com` embed domain.
-
-This can help reduce external frontend requests, improve perceived loading performance, and provide a more privacy-friendly default behavior for embedded YouTube videos.
-
-Important: this plugin is a technical privacy/performance aid. It does not constitute legal advice and does not by itself guarantee compliance with privacy laws. Site owners remain responsible for their own privacy notices, consent setup, and legal assessment.
+For enabled embeds, the visitor's browser loads the thumbnail from your site. If it is unavailable, the play button still works with a local fallback. YouTube uses its privacy-enhanced domain and Vimeo uses Do Not Track. The plugin preserves Vimeo unlisted links and video start times.
 
 = Main features =
 
-* Replaces Gutenberg YouTube embed blocks.
-* Optional replacement scope for all YouTube videos found in post content.
+* Replaces Gutenberg video embed blocks.
+* Optional replacement scope for all supported videos found in post content.
 * Replaces classic oEmbed output when scope is set to "All".
-* Replaces manually pasted YouTube iframes when scope is set to "All".
-* Downloads YouTube thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
+* Replaces manually pasted video iframes when scope is set to "All".
+* Downloads thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
 * Serves thumbnails locally from `/wp-content/uploads/privacy-lite-video-embeds/`.
 * Falls back to a local CSS placeholder when no thumbnail can be downloaded.
-* Loads YouTube only after click.
-* Uses `youtube-nocookie.com` for the iframe player.
+* Independent YouTube and Vimeo switches.
+* Click-to-load players with keyboard support.
 * Optional privacy/consent text in the placeholder.
 * Optional autoplay after click.
 * Customizable overlay play button color.
@@ -54,53 +39,32 @@ Important: this plugin is a technical privacy/performance aid. It does not const
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/privacy-lite-video-embeds/`, or install it from the WordPress plugin screen when available.
-2. Activate **Privacy Lite Video Embeds for YouTube**.
+2. Activate **Privacy Lite Video Embeds for YouTube and Vimeo**.
 3. Go to **Settings > Privacy Lite Video**.
 4. Choose the replacement scope and placeholder options.
 5. For existing sites, run **Scan content and generate missing thumbnails** from the settings page.
 
-== Frequently Asked Questions ==
+== External services ==
 
-= Does this plugin call external services? =
+YouTube: the site server can request a thumbnail from `img.youtube.com` and save it in WordPress uploads. When the visitor activates a YouTube placeholder, the browser loads a player from `www.youtube-nocookie.com`. [YouTube terms](https://www.youtube.com/t/terms) and [Google privacy policy](https://policies.google.com/privacy).
 
-Yes, because the plugin works with YouTube embeds.
-
-The plugin may contact `img.youtube.com` server-side to download and cache video thumbnails locally in the WordPress uploads directory. This happens from the website server, not from the visitor browser.
-
-The visitor browser loads the YouTube player only after the visitor clicks the local placeholder. After click, the iframe is created using the privacy-enhanced `youtube-nocookie.com` embed domain.
+Vimeo: the site server sends the video URL, including its privacy hash for an unlisted video, to Vimeo's oEmbed service at `vimeo.com/api/oembed.json` and downloads the thumbnail from `i.vimeocdn.com`. When the visitor activates the placeholder, the browser connects to `player.vimeo.com` with `dnt=1`. Vimeo can still set essential cookies and receive existing cookies. [Vimeo player cookies](https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies), [terms](https://vimeo.com/terms) and [privacy policy](https://vimeo.com/privacy).
 
 No account or API key is required.
 
-= Does the visitor browser load YouTube before click? =
+== Frequently Asked Questions ==
 
-The plugin is designed so that the frontend placeholder uses local HTML, CSS, JavaScript and locally cached thumbnails. The YouTube iframe is created only after the visitor clicks the placeholder.
+= How do I enable just one platform? =
 
-= Are YouTube thumbnails loaded from YouTube in the frontend? =
-
-No. The plugin downloads thumbnails server-side and saves them locally in the WordPress uploads directory. The frontend uses the local copy.
-
-= Does the server contact YouTube? =
-
-Yes, the server may contact `img.youtube.com` to download and cache thumbnails locally. This is done server-side, not in the visitor browser.
+Under Settings > Privacy Lite Video, enable the platform you want and save. The replacement scope applies to the platforms you enable.
 
 = Does this guarantee GDPR compliance? =
 
-No plugin can guarantee legal compliance on its own. This plugin avoids loading YouTube resources in the visitor browser before interaction, but site owners should still review their privacy notice, cookie/consent setup, and legal obligations.
+Site owners remain responsible for their privacy notices and consent setup.
 
-= Is this an official YouTube or Google plugin? =
+= Is this an official YouTube or Vimeo plugin? =
 
-No. This is a third-party plugin and is not affiliated with YouTube or Google.
-
-= Which YouTube embed domain is used after click? =
-
-After click, the plugin creates an iframe using `https://www.youtube-nocookie.com/embed/VIDEO_ID`.
-
-= Can I replace only Gutenberg YouTube blocks? =
-
-Yes. The settings page includes a replacement scope option:
-
-* Only Gutenberg YouTube embed blocks
-* All YouTube videos found in content
+This is an independent plugin without affiliation with YouTube, Google or Vimeo.
 
 = Can I change the play button color? =
 
@@ -116,13 +80,14 @@ In the background, never during a visitor page load. When a placeholder is rende
 
 = How do I test the privacy behavior? =
 
-Open a page containing a YouTube embed and use your browser DevTools.
+1. Open a page with an enabled video embed over HTTPS. Open your browser’s Network panel and reload.
+2. Check that the thumbnail comes from your site and that the placeholder makes no requests to the video provider.
+3. Click the play button or focus it and press Enter. The iframe should load from `youtube-nocookie.com` or from `player.vimeo.com` with `dnt=1`.
+4. Check that the picture and elapsed time advance. If autoplay is disabled, use the player’s play control.
 
-1. Open DevTools > Network.
-2. Reload the page.
-3. Before clicking the placeholder, check that this plugin has not initiated third-party video player requests from the visitor browser.
-4. Click the placeholder.
-5. Confirm that the iframe is created and loads from `youtube-nocookie.com`.
+= Why does a Vimeo player open in Chrome but stay at the first frame on my local site? =
+
+Some Vimeo videos use encrypted playback. Open the WordPress page over HTTPS with a certificate your browser trusts. On a custom local domain served over HTTP, Chrome can display the player while the encrypted playback API is unavailable.
 
 == Screenshots ==
 
@@ -130,6 +95,9 @@ Open a page containing a YouTube embed and use your browser DevTools.
 2. Frontend YouTube placeholder before click, using a local thumbnail and customizable play button.
 
 == Changelog ==
+
+= 1.1.0 =
+* Add Vimeo thumbnails, click-to-load DNT playback and independent switches for YouTube and Vimeo.
 
 = 1.0.6 =
 * Preserve YouTube playlists and their position, keep other providers' embeds intact, and transfer keyboard focus to the player after activation.
@@ -161,6 +129,9 @@ Open a page containing a YouTube embed and use your browser DevTools.
 * Initial plugin implementation.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+YouTube and Vimeo replacements are enabled by default. Select the platforms you want in Settings > Privacy Lite Video.
 
 = 1.0.5 =
 Fixes keyboard activation compatibility with Lightbox PhotoSwipe and other document click handlers.

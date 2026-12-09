@@ -1,7 +1,33 @@
 (function () {
   'use strict';
 
-  function buildEmbedUrl(videoId, autoplay, start, list, index) {
+  function buildEmbedUrl(wrapper, provider) {
+    var videoId = wrapper.getAttribute('data-plve-video-id');
+    var autoplay = wrapper.getAttribute('data-plve-autoplay') === '1';
+    var start = parseInt(wrapper.getAttribute('data-plve-start'), 10) || 0;
+    if (provider === 'vimeo') {
+      if (!/^[1-9][0-9]{0,15}$/.test(videoId)) {
+        return '';
+      }
+      var hash = wrapper.getAttribute('data-plve-hash');
+      var vimeoParams = ['dnt=1'];
+      if (hash) {
+        vimeoParams.push('h=' + encodeURIComponent(hash));
+      }
+      if (autoplay) {
+        vimeoParams.push('autoplay=1');
+      }
+      return 'https://player.vimeo.com/video/' + videoId + '?' + vimeoParams.join('&') + (start > 0 ? '#t=' + start + 's' : '');
+    }
+
+    var list = wrapper.getAttribute('data-plve-list');
+    var index = wrapper.getAttribute('data-plve-index');
+    if (provider !== 'youtube' || (list && !/^[A-Za-z0-9_-]+$/.test(list))) {
+      return '';
+    }
+    if (videoId ? !/^[A-Za-z0-9_-]{6,20}$/.test(videoId) : !list) {
+      return '';
+    }
     var params = [
       'rel=0',
       'modestbranding=1',
@@ -27,22 +53,16 @@
   }
 
   function loadVideo(wrapper, button) {
-    var videoId = wrapper.getAttribute('data-plve-video-id');
-    var list = wrapper.getAttribute('data-plve-list');
-    if (list && !/^[A-Za-z0-9_-]+$/.test(list)) {
+    var provider = wrapper.getAttribute('data-plve-provider') || 'youtube';
+    var src = buildEmbedUrl(wrapper, provider);
+    if (!src) {
       return;
     }
-    if (videoId ? !/^[A-Za-z0-9_-]{6,20}$/.test(videoId) : !list) {
-      return;
-    }
-
-    var autoplay = wrapper.getAttribute('data-plve-autoplay') === '1';
-    var start = parseInt(wrapper.getAttribute('data-plve-start'), 10) || 0;
     var iframe = document.createElement('iframe');
 
     iframe.className = 'plve-video__iframe';
-    iframe.src = buildEmbedUrl(videoId, autoplay, start, list, wrapper.getAttribute('data-plve-index'));
-    iframe.title = 'YouTube video player';
+    iframe.src = src;
+    iframe.title = provider === 'vimeo' ? 'Vimeo video player' : 'YouTube video player';
     iframe.loading = 'lazy';
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
@@ -70,8 +90,8 @@
     if (wrapper.classList.contains('plve-video--loaded') || wrapper.hasAttribute('data-plve-thumbnail-requested')) {
       return;
     }
-    var videoId = wrapper.getAttribute('data-plve-video-id');
-    if (!videoId || !/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) {
+    var key = wrapper.getAttribute('data-plve-thumbnail-key') || wrapper.getAttribute('data-plve-video-id');
+    if (!key) {
       return;
     }
 
@@ -85,7 +105,7 @@
     }
     wrapper.setAttribute('data-plve-thumbnail-requested', '1');
     var token = wrapper.getAttribute('data-plve-thumbnail-token') || '';
-    fetch(window.plveAjaxUrl + '?action=plve_thumbnail&video_id=' + encodeURIComponent(videoId) + '&token=' + encodeURIComponent(token), { credentials: 'same-origin' })
+    fetch(window.plveAjaxUrl + '?action=plve_thumbnail&video_id=' + encodeURIComponent(key) + '&token=' + encodeURIComponent(token), { credentials: 'same-origin' })
       .then(function (response) {
         return response.ok ? response.json() : null;
       })

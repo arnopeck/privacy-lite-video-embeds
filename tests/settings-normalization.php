@@ -44,9 +44,11 @@ if (PHP_VERSION_ID < 80100) {
 $actual = $method->invoke(PLVE_Privacy_Lite_Video_Embeds::instance());
 
 assert($actual === [
+    'youtube_enabled' => true,
+    'vimeo_enabled' => true,
     'scope' => 'all',
     'show_consent_text' => true,
-    'consent_text' => 'The video is loaded from YouTube only after your click.',
+    'consent_text' => 'The video player loads only after your click.',
     'autoplay' => true,
     'play_button_color' => '#ff0033',
 ]);
@@ -59,6 +61,8 @@ $plve_test_option = [
 $actual = $method->invoke(PLVE_Privacy_Lite_Video_Embeds::instance());
 
 assert($actual === [
+    'youtube_enabled' => true,
+    'vimeo_enabled' => true,
     'scope' => 'gutenberg',
     'show_consent_text' => true,
     'consent_text' => 'Custom message',

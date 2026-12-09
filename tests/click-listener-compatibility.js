@@ -70,3 +70,24 @@ assert.equal(insertedIframe.contentWindow.focused, false, 'A late load must resp
 assert.equal(new URL(insertedIframe.src).searchParams.get('list'), 'PLUl4u3cNGP63WbdFxL8giv4yhgdMGaZNA');
 assert.equal(new URL(insertedIframe.src).searchParams.get('index'), '2');
 console.log('PASS keyboard click preserves the target for other listeners and creates one player');
+
+classes.clear();
+button.parentNode = wrapper;
+document.activeElement = button;
+wrapper.getAttribute = name => ({
+  'data-plve-provider': 'vimeo',
+  'data-plve-video-id': '76979871',
+  'data-plve-hash': 'f1a2b3c4d5',
+  'data-plve-autoplay': '0',
+  'data-plve-start': '12'
+})[name] || null;
+clickHandler(event);
+timers.shift()();
+const vimeo = new URL(insertedIframe.src);
+assert.equal(vimeo.origin, 'https://player.vimeo.com');
+assert.equal(vimeo.pathname, '/video/76979871');
+assert.equal(vimeo.searchParams.get('dnt'), '1');
+assert.equal(vimeo.searchParams.get('h'), 'f1a2b3c4d5');
+assert.notEqual(vimeo.searchParams.get('autoplay'), '1');
+assert.equal(vimeo.hash, '#t=12s');
+console.log('PASS Vimeo DNT, unlisted hash, autoplay preference and start time');

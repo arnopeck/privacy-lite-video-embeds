@@ -1,6 +1,7 @@
 <?php
 define('ABSPATH', __DIR__);
 define('HOUR_IN_SECONDS', 3600);
+define('MB_IN_BYTES', 1048576);
 $feed = false;
 $transients = [];
 function add_action(...$args) {}
@@ -9,7 +10,7 @@ function plugin_basename($file) { return $file; }
 function register_activation_hook(...$args) {}
 function is_admin() { return false; }
 function is_feed() { global $feed; return $feed; }
-function get_option($key, $default = false) { return $default; }
+function get_option($key, $default = false) { global $test_options; return $test_options[$key] ?? $default; }
 function wp_parse_args($args, $defaults) { return array_merge($defaults, $args); }
 function __($text, ...$args) { return $text; }
 function sanitize_key($value) { return preg_replace('/[^a-z0-9_-]/', '', strtolower($value)); }

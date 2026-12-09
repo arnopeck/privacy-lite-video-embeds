@@ -20,4 +20,16 @@ $plugin->prime_post_thumbnails(1, $post, true);
 assert(count($scheduled) === 10, 'Repeated saves must not duplicate jobs');
 $plugin->generate_thumbnail('abcdefghij0');
 assert($downloads === 3, 'The background callback performs the downloads');
+$scheduled = [];
+$post->post_content = 'https://youtu.be/12345678901 https://vimeo.com/12345678901 '
+    . 'https://vimeo.com/12345678901/a1b2 https://player.vimeo.com/video/12345678901?h=a1b2';
+$plugin->prime_post_thumbnails(1, $post, true);
+assert(array_map('strval', array_keys($scheduled)) === ['12345678901', 'vimeo:12345678901', 'vimeo:12345678901:a1b2']);
+$scheduled = [];
+$test_options['plve_settings'] = ['vimeo_enabled' => false];
+$plugin->prime_post_thumbnails(1, $post, true);
+assert(count($scheduled) === 1 && isset($scheduled['12345678901']));
+$before = $downloads;
+$plugin->generate_thumbnail('vimeo:12345678901:a1b2');
+assert($downloads === $before, 'A pending job must respect the current platform switch');
 echo "PASS saving queues deduplicated background jobs\n";

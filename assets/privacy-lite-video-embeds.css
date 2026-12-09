@@ -8,6 +8,13 @@
   background: #111;
 }
 
+.plve-video--fill {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
 .plve-video__button,
 .plve-video__iframe {
   position: absolute;
