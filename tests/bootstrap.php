@@ -4,7 +4,7 @@ define('HOUR_IN_SECONDS', 3600);
 $feed = false;
 $transients = [];
 function add_action(...$args) {}
-function add_filter(...$args) {}
+function add_filter($hook, $callback, ...$args) { global $registered_filters; $registered_filters[$hook] = $callback; }
 function plugin_basename($file) { return $file; }
 function register_activation_hook(...$args) {}
 function is_admin() { return false; }

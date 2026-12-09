@@ -3,9 +3,9 @@ Contributors: arnopeck
 Donate link: https://ko-fi.com/luminescenza
 Tags: youtube, embeds, privacy, performance, lazy load
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,6 +130,9 @@ Open a page containing a YouTube embed and use your browser DevTools.
 2. Frontend YouTube placeholder before click, using a local thumbnail and customizable play button.
 
 == Changelog ==
+
+= 1.0.6 =
+* Preserve YouTube playlists and their position, keep other providers' embeds intact, and transfer keyboard focus to the player after activation.
 
 = 1.0.5 =
 * Deferred player insertion until click handlers finish, fixing keyboard activation alongside Lightbox PhotoSwipe.

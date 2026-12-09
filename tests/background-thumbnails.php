@@ -8,6 +8,9 @@ function wp_next_scheduled($hook, $args) { global $scheduled; return isset($sche
 function wp_schedule_single_event($time, $hook, $args) { global $scheduled; $scheduled[$args[0]] = ['hook'=>$hook,'args'=>$args]; }
 $plugin = PLVE_Privacy_Lite_Video_Embeds::instance();
 $post = new WP_Post();
+$post->post_content = '<iframe src="https://www.youtube.com/embed/videoseries?list=PL123456"></iframe>';
+$plugin->prime_post_thumbnails(1, $post, true);
+assert($scheduled === [], 'Playlists without a video ID must not schedule a thumbnail download');
 $post->post_content = implode(' ', array_map(function ($i) { return 'https://youtu.be/abcdefghij' . $i; }, range(0,9)));
 $downloads = 0;
 $plugin->prime_post_thumbnails(1, $post, true);

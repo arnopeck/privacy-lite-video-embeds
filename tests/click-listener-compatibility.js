@@ -18,6 +18,8 @@ const wrapper = {
   getAttribute(name) {
     return {
       'data-plve-video-id': 'dQw4w9WgXcQ',
+      'data-plve-list': 'PLUl4u3cNGP63WbdFxL8giv4yhgdMGaZNA',
+      'data-plve-index': '2',
       'data-plve-autoplay': '1',
       'data-plve-start': '45'
     }[name] || null;
@@ -33,9 +35,16 @@ const button = {
   closest(selector) { return selector === '.plve-video__button' ? this : wrapper; }
 };
 const document = {
+  activeElement: button,
   readyState: 'complete',
   addEventListener(type, handler) { if (type === 'click') clickHandler = handler; },
-  createElement(tag) { assert.equal(tag, 'iframe'); return {}; }
+  createElement(tag) {
+    assert.equal(tag, 'iframe');
+    return {
+      focus() { document.activeElement = this; },
+      contentWindow: { focus() { this.focused = true; } }
+    };
+  }
 };
 vm.runInNewContext(source, {
   document,
@@ -51,4 +60,13 @@ timers.shift()();
 assert.equal(button.parentNode, null);
 assert.match(insertedIframe.src, /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/);
 assert.match(insertedIframe.src, /start=45/);
+assert.equal(document.activeElement, insertedIframe, 'Focus must transfer to the inserted player');
+insertedIframe.onload();
+assert.equal(insertedIframe.contentWindow.focused, true, 'Keyboard input must reach the loaded player document');
+document.activeElement = {};
+insertedIframe.contentWindow.focused = false;
+insertedIframe.onload();
+assert.equal(insertedIframe.contentWindow.focused, false, 'A late load must respect focus moved elsewhere');
+assert.equal(new URL(insertedIframe.src).searchParams.get('list'), 'PLUl4u3cNGP63WbdFxL8giv4yhgdMGaZNA');
+assert.equal(new URL(insertedIframe.src).searchParams.get('index'), '2');
 console.log('PASS keyboard click preserves the target for other listeners and creates one player');

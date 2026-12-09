@@ -5,6 +5,13 @@
 - Add Vimeo support with locally cached thumbnails, no browser requests to Vimeo before click, and a click-to-load player using `dnt=1`. Preserve the `h` hash for unlisted videos.
 - Explain that Vimeo's DNT mode can still use essential security cookies and receive existing Vimeo cookies. See [Vimeo player cookies](https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies/).
 
+## 1.0.6
+
+- Preserve the playlist and its index for YouTube embeds. Playlist-only placeholders skip video thumbnail requests.
+- Handle YouTube player URLs with playlist or start parameters pasted on their own line in the classic editor.
+- Keep social embeds that contain YouTube links intact.
+- Move focus from the activated button to the player when it replaces the button.
+
 ## 1.0.5
 
 - Deferred player insertion until click handlers finish, fixing keyboard activation alongside Lightbox PhotoSwipe.

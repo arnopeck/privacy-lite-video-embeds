@@ -5,6 +5,51 @@ $html = '<figure class="wp-block-embed alignwide"><div class="wp-block-embed__wr
 $url = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s';
 $block = ['blockName' => 'core/embed', 'attrs' => ['providerNameSlug' => 'youtube', 'url' => $url]];
 $cases = [
+    'classic YouTube player URL handler' => function () use ($plugin) {
+        global $registered_filters, $feed;
+        $list = 'PLUl4u3cNGP63WbdFxL8giv4yhgdMGaZNA';
+        $url = 'https://www.youtube.com/embed/videoseries?list=' . $list;
+        $rewritten = 'https://youtube.com/watch?v=videoseries%3Flist%3D' . $list;
+        assert(isset($registered_filters['wp_embed_handler_youtube']));
+        $handler = $registered_filters['wp_embed_handler_youtube'];
+        $out = $handler($rewritten, [], $url);
+        assert(strpos($out, 'data-plve-list="' . $list . '"') !== false);
+        $url = 'https://www.youtube.com/embed/dQw4w9WgXcQ?list=' . $list . '&index=2&start=45';
+        $out = $handler($rewritten, [], $url);
+        foreach (['video-id' => 'dQw4w9WgXcQ', 'list' => $list, 'index' => '2', 'start' => '45'] as $key => $value) {
+            assert(strpos($out, 'data-plve-' . $key . '="' . $value . '"') !== false);
+        }
+        $existing = $plugin->filter_oembed_html('<iframe title="Original title"></iframe>', $url, [], null);
+        assert($handler($existing, [], $url) === $existing);
+        $feed = true;
+        assert($handler($rewritten, [], $url) === $rewritten);
+    },
+    'playlists' => function () use ($plugin) {
+        $list = 'PLUl4u3cNGP63WbdFxL8giv4yhgdMGaZNA';
+        foreach (['/playlist?list=', '/embed/videoseries?list=', '/embed?listType=playlist&list='] as $path) {
+            $url = 'https://www.youtube.com' . $path . $list . '&index=2';
+            $iframe = '<iframe src="' . htmlspecialchars($url, ENT_QUOTES) . '"></iframe>';
+            $block = ['blockName' => 'core/embed', 'attrs' => ['url' => $url, 'providerNameSlug' => 'youtube']];
+            foreach ([$plugin->filter_content_iframes($iframe), $plugin->filter_oembed_html($iframe, $url, [], null), $plugin->filter_render_block($iframe, $block)] as $out) {
+                assert(strpos($out, 'data-plve-list="' . $list . '"') !== false);
+                assert(strpos($out, 'data-plve-index="2"') !== false);
+                assert(strpos($out, 'data-plve-video-id="videoseries"') === false);
+            }
+        }
+        $video = $plugin->filter_oembed_html('', 'https://youtu.be/dQw4w9WgXcQ?list=' . $list . '&index=3&t=45', [], null);
+        foreach (['video-id' => 'dQw4w9WgXcQ', 'list' => $list, 'index' => '3', 'start' => '45'] as $attr => $value) {
+            assert(strpos($video, 'data-plve-' . $attr . '="' . $value . '"') !== false);
+        }
+        $invalid = '<iframe src="https://youtube.com/embed/videoseries?list[]=invalid"></iframe>';
+        assert($plugin->filter_content_iframes($invalid) === $invalid);
+    },
+    'social embed citing YouTube' => function () use ($plugin) {
+        $social = '<blockquote>Original post <a href="https://youtu.be/dQw4w9WgXcQ">watch</a></blockquote>';
+        $url = 'https://bsky.app/profile/example.com/post/123';
+        assert($plugin->filter_oembed_html($social, $url, [], null) === $social);
+        $block = ['blockName' => 'core/embed', 'attrs' => ['url' => $url, 'providerNameSlug' => 'bluesky']];
+        assert($plugin->filter_render_block($social, $block) === $social);
+    },
     'iframe-html' => function () use ($plugin) {
         foreach (['<iframe src = "https://www.youtube.com/embed/dQw4w9WgXcQ?start=45"></iframe>', "<iframe SRC='//www.youtube.com/embed/dQw4w9WgXcQ?start=45'>Fallback text</iframe>", '<iframe src=https://www.youtube.com/embed/dQw4w9WgXcQ?start=45></iframe>'] as $iframe) {
             $out = $plugin->filter_content_iframes($iframe);

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  function buildEmbedUrl(videoId, autoplay, start) {
+  function buildEmbedUrl(videoId, autoplay, start, list, index) {
     var params = [
       'rel=0',
       'modestbranding=1',
@@ -16,12 +16,23 @@
       params.push('start=' + start);
     }
 
-    return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?' + params.join('&');
+    if (list) {
+      params.push('list=' + encodeURIComponent(list));
+      if (index && /^\d+$/.test(index)) {
+        params.push('index=' + index);
+      }
+    }
+
+    return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId || 'videoseries') + '?' + params.join('&');
   }
 
-  function loadVideo(wrapper) {
+  function loadVideo(wrapper, button) {
     var videoId = wrapper.getAttribute('data-plve-video-id');
-    if (!videoId || !/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) {
+    var list = wrapper.getAttribute('data-plve-list');
+    if (list && !/^[A-Za-z0-9_-]+$/.test(list)) {
+      return;
+    }
+    if (videoId ? !/^[A-Za-z0-9_-]{6,20}$/.test(videoId) : !list) {
       return;
     }
 
@@ -30,7 +41,7 @@
     var iframe = document.createElement('iframe');
 
     iframe.className = 'plve-video__iframe';
-    iframe.src = buildEmbedUrl(videoId, autoplay, start);
+    iframe.src = buildEmbedUrl(videoId, autoplay, start, list, wrapper.getAttribute('data-plve-index'));
     iframe.title = 'YouTube video player';
     iframe.loading = 'lazy';
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
@@ -39,8 +50,19 @@
     wrapper.classList.add('plve-video--loaded');
     // Let other click listeners inspect the button before it is detached.
     window.setTimeout(function () {
+      var moveFocus = document.activeElement === button;
+      if (moveFocus) {
+        iframe.onload = function () {
+          if (document.activeElement === iframe && iframe.contentWindow) {
+            iframe.contentWindow.focus();
+          }
+        };
+      }
       wrapper.innerHTML = '';
       wrapper.appendChild(iframe);
+      if (moveFocus) {
+        iframe.focus({ preventScroll: true });
+      }
     }, 0);
   }
 
@@ -127,6 +149,6 @@
     }
 
     event.preventDefault();
-    loadVideo(wrapper);
+    loadVideo(wrapper, button);
   });
 }());

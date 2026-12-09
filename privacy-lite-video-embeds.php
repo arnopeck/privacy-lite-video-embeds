@@ -3,7 +3,7 @@
  * Plugin Name: Privacy Lite Video Embeds for YouTube
  * Plugin URI: https://github.com/arnopeck/privacy-lite-video-embeds
  * Description: Replaces video embeds from YouTube with local thumbnails and loads the youtube-nocookie player only after user interaction.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: Arno Peck
  * Author URI: https://github.com/arnopeck
  * Text Domain: privacy-lite-video-embeds
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 final class PLVE_Privacy_Lite_Video_Embeds {
-    private const VERSION = '1.0.5';
+    private const VERSION = '1.0.6';
     private const OPTION_NAME = 'plve_settings';
     private const FAILED_KEYS_OPTION = 'plve_failed_thumbnail_keys';
     private const SCAN_OFFSET_OPTION = 'plve_scan_offset';
@@ -55,6 +55,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         add_filter('plugin_action_links_' . plugin_basename(__FILE__), [$this, 'add_plugin_action_links']);
         add_filter('render_block', [$this, 'filter_render_block'], 20, 2);
         add_filter('embed_oembed_html', [$this, 'filter_oembed_html'], 20, 4);
+        add_filter('wp_embed_handler_youtube', [$this, 'filter_youtube_handler_html'], 20, 3);
         add_filter('the_content', [$this, 'filter_content_iframes'], 20);
     }
 
@@ -361,21 +362,20 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         $provider = isset($attrs['providerNameSlug']) ? sanitize_key((string) $attrs['providerNameSlug']) : '';
         $url = isset($attrs['url']) ? (string) $attrs['url'] : '';
 
-        if ('youtube' !== $provider && !$this->extract_video_id($url)) {
-            return $block_content;
+        if ('' === $url && 'youtube' === $provider) {
+            $url = $this->extract_iframe_src($block_content);
         }
-
-        $video_id = $this->extract_video_id($url) ?: $this->extract_video_id($block_content);
-        if (!$video_id) {
+        $embed = $this->parse_youtube_url($url);
+        if (!$embed) {
             return $block_content;
         }
 
         // The oEmbed filter may already have replaced the player inside this figure.
-        if (preg_match('#<div\b[^>]*\bdata-plve-video-id="' . preg_quote($video_id, '#') . '"[^>]*>.*?</div>#s', $block_content, $existing)) {
+        if (preg_match('#<div\b[^>]*\bdata-plve-video-id="' . preg_quote($embed['video_id'], '#') . '"[^>]*>.*?</div>#s', $block_content, $existing)) {
             $placeholder = $existing[0];
         } else {
             $placeholder = $this->render_placeholder(
-                $video_id,
+                $embed,
                 $this->extract_title_from_html($block_content),
                 $this->extract_start_time($url) ?: $this->extract_start_time($block_content)
             );
@@ -396,16 +396,25 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             return $html;
         }
 
-        $video_id = $this->extract_video_id($url) ?: $this->extract_video_id($html);
-        if (!$video_id) {
+        $embed = $this->parse_youtube_url($url);
+        if (!$embed) {
             return $html;
         }
 
         return $this->render_placeholder(
-            $video_id,
+            $embed,
             $this->extract_title_from_html($html),
             $this->extract_start_time($url) ?: $this->extract_start_time($html)
         );
+    }
+
+    public function filter_youtube_handler_html(string $html, array $attr, string $url): string {
+        // Core includes the query string in the video ID when rewriting a standalone player URL.
+        if (false === strpbrk($url, '?#') || 0 === strpos(trim($html), '<div class="plve-video')) {
+            return $html;
+        }
+
+        return $this->filter_oembed_html($html, $url, $attr, null);
     }
 
     public function filter_content_iframes(string $content): string {
@@ -417,12 +426,12 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             '#<iframe\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>.*?</iframe\s*>#is',
             function (array $matches): string {
                 $url = $this->extract_iframe_src($matches[0]);
-                $video_id = $this->extract_video_id($url);
-                if (!$video_id) {
+                $embed = $this->parse_youtube_url($url);
+                if (!$embed) {
                     return $matches[0];
                 }
 
-                return $this->render_placeholder($video_id, $this->extract_title_from_html($matches[0]), $this->extract_start_time($url));
+                return $this->render_placeholder($embed, $this->extract_title_from_html($matches[0]), $this->extract_start_time($url));
             },
             $content
         ) ?: $content;
@@ -597,8 +606,9 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return $result;
     }
 
-    private function render_placeholder(string $video_id, string $title = '', int $start = 0): string {
+    private function render_placeholder(array $embed, string $title = '', int $start = 0): string {
         $settings = $this->settings();
+        $video_id = $embed['video_id'];
         $thumb = $this->thumbnail_exists($video_id) ? $this->thumbnail_file($video_id) : null;
 
         if ($title) {
@@ -610,7 +620,9 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
         ob_start();
         ?>
-        <div class="<?php echo esc_attr($thumb ? 'plve-video' : 'plve-video plve-video--no-thumb'); ?>" data-plve-video-id="<?php echo esc_attr($video_id); ?>" data-plve-autoplay="<?php echo $settings['autoplay'] ? '1' : '0'; ?>" data-plve-start="<?php echo esc_attr((string) $start); ?>" data-plve-thumbnail-token="<?php echo esc_attr(wp_hash('plve_thumbnail|' . $video_id)); ?>">
+        <div class="<?php echo esc_attr($thumb ? 'plve-video' : 'plve-video plve-video--no-thumb'); ?>" data-plve-video-id="<?php echo esc_attr($video_id); ?>" data-plve-autoplay="<?php echo $settings['autoplay'] ? '1' : '0'; ?>" data-plve-start="<?php echo esc_attr((string) $start); ?>"
+            <?php if ($embed['list']) : ?>data-plve-list="<?php echo esc_attr($embed['list']); ?>" data-plve-index="<?php echo esc_attr($embed['index']); ?>"<?php endif; ?>
+            <?php if ($video_id) : ?>data-plve-thumbnail-token="<?php echo esc_attr(wp_hash('plve_thumbnail|' . $video_id)); ?>"<?php endif; ?>>
             <button class="plve-video__button" type="button" aria-label="<?php echo esc_attr($label); ?>">
                 <?php if ($thumb) : ?>
                     <img class="plve-video__thumb" src="<?php echo esc_url($thumb['url']); ?>" alt="" loading="lazy" decoding="async">
@@ -752,7 +764,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
             if (!empty($block['blockName']) && 'core/embed' === $block['blockName']) {
                 $attrs = isset($block['attrs']) && is_array($block['attrs']) ? $block['attrs'] : [];
                 $url = isset($attrs['url']) ? (string) $attrs['url'] : '';
-                $video_id = $this->extract_video_id($url);
+                $video_id = $this->parse_youtube_url($url)['video_id'] ?? '';
 
                 if ($video_id) {
                     $video_ids[] = $video_id;
@@ -777,26 +789,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         // Match complete URLs so a YouTube-looking path on another host is ignored.
         preg_match_all('#(?:https?:)?//[^\s<>"\']+|(?<![\w./@-])(?:(?:www|m|music)\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be)/[^\s<>"\']+#i', $value, $urls);
         foreach ($urls[0] as $url) {
-            if (0 === strpos($url, '//')) {
-                $url = 'https:' . $url;
-            } elseif (!preg_match('#^https?://#i', $url)) {
-                $url = 'https://' . $url;
-            }
-            $parts = wp_parse_url(rtrim($url, '.,;!)]}'));
-            $host = strtolower($parts['host'] ?? '');
-            $path = explode('/', trim($parts['path'] ?? '', '/'));
-            $video_id = '';
-            if ('youtu.be' === $host || 'www.youtu.be' === $host) {
-                $video_id = $path[0] ?? '';
-            } elseif (preg_match('/(^|\.)youtube(?:-nocookie)?\.com$/', $host)) {
-                if ('watch' === ($path[0] ?? '')) {
-                    parse_str($parts['query'] ?? '', $query);
-                    $video_id = $query['v'] ?? '';
-                } elseif (in_array($path[0] ?? '', ['embed', 'shorts', 'live', 'v'], true)) {
-                    $video_id = $path[1] ?? '';
-                }
-            }
-            $video_id = is_string($video_id) ? $this->sanitize_video_id($video_id) : '';
+            $video_id = $this->parse_youtube_url(rtrim($url, '.,;!)]}'))['video_id'] ?? '';
             if ($video_id) {
                 $video_ids[] = $video_id;
             }
@@ -805,9 +798,45 @@ final class PLVE_Privacy_Lite_Video_Embeds {
         return array_values(array_unique($video_ids));
     }
 
-    private function extract_video_id(string $value): string {
-        $video_ids = $this->extract_video_ids($value);
-        return $video_ids[0] ?? '';
+    /** Parse one source URL. Only the thumbnail scanner searches through arbitrary content. */
+    private function parse_youtube_url(string $url): ?array {
+        $url = html_entity_decode(trim($url), ENT_QUOTES, get_bloginfo('charset') ?: 'UTF-8');
+        if (0 === strpos($url, '//')) {
+            $url = 'https:' . $url;
+        } elseif (!preg_match('#^https?://#i', $url)) {
+            $url = 'https://' . $url;
+        }
+        $parts = wp_parse_url($url);
+        $host = strtolower($parts['host'] ?? '');
+        $path = trim($parts['path'] ?? '', '/');
+        parse_str($parts['query'] ?? '', $query);
+        $video_id = '';
+        $playlist_only = false;
+        if ('youtu.be' === $host || 'www.youtu.be' === $host) {
+            $video_id = $path;
+        } elseif (preg_match('/(^|\.)youtube(?:-nocookie)?\.com$/', $host)) {
+            if ('watch' === $path) {
+                $video_id = $query['v'] ?? '';
+            } elseif (in_array($path, ['playlist', 'embed/videoseries', 'embed'], true)) {
+                $playlist_only = true;
+            } elseif (preg_match('#^(?:embed|shorts|live|v)/([^/]+)$#', $path, $match)) {
+                $video_id = $match[1];
+            }
+        }
+        $video_id = is_string($video_id) ? $this->sanitize_video_id($video_id) : '';
+        $list = $query['list'] ?? '';
+        if (!is_string($list) || !preg_match('/^[a-zA-Z0-9_-]+$/D', $list) || 'playlist' !== ($query['listType'] ?? 'playlist')) {
+            $list = '';
+        }
+        if ('' === $video_id && !($playlist_only && '' !== $list)) {
+            return null;
+        }
+        $index = $query['index'] ?? '';
+        return [
+            'video_id' => $video_id,
+            'list' => $list,
+            'index' => $list && is_string($index) && ctype_digit($index) ? $index : '',
+        ];
     }
 
     private function extract_start_time(string $value): int {
@@ -843,7 +872,7 @@ final class PLVE_Privacy_Lite_Video_Embeds {
 
     private function sanitize_video_id(string $video_id): string {
         $video_id = trim($video_id);
-        return preg_match('/^[A-Za-z0-9_-]{6,20}$/', $video_id) ? $video_id : '';
+        return 'videoseries' !== $video_id && preg_match('/^[A-Za-z0-9_-]{6,20}$/', $video_id) ? $video_id : '';
     }
 
     private function thumbnail_exists(string $video_id): bool {
