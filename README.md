@@ -57,6 +57,8 @@ Available options:
 - **Play button color**
   - Choose the overlay play button color shown before the video is loaded
 
+The [plugin FAQ](readme.txt#L55) covers provider cookies, unlisted Vimeo links, YouTube playlists and thumbnail troubleshooting.
+
 ## Screenshots
 
 ![WordPress settings with the YouTube and Vimeo switches enabled and the consent message visible.](docs/screenshots/screenshot-1.png)

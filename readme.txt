@@ -54,40 +54,58 @@ No account or API key is required.
 
 == Frequently Asked Questions ==
 
-= How do I enable just one platform? =
+= How do I enable just YouTube or just Vimeo? =
 
-Under Settings > Privacy Lite Video, enable the platform you want and save. The replacement scope applies to the platforms you enable.
+Open **Settings > Privacy Lite Video**. Under **Video platforms**, leave the platform you want checked, uncheck the other and save. Both are enabled by default. A disabled platform uses its original embed, so its player may load as soon as the page opens.
 
-= Does this guarantee GDPR compliance? =
+= Can I replace only Gutenberg embeds? =
 
-Site owners remain responsible for their privacy notices and consent setup.
+Yes. Under **Replacement scope**, choose **Only Gutenberg video embed blocks**. Choose **All supported videos in content** to include classic WordPress oEmbeds and pasted player iframes in post content. Both choices apply to the platforms you enable.
 
-= Is this an official YouTube or Vimeo plugin? =
+= Does a visitor connect to YouTube or Vimeo before pressing play? =
 
-This is an independent plugin without affiliation with YouTube, Google or Vimeo.
+For an embed the plugin replaces, the visitor’s browser gets the placeholder and any cached thumbnail from your site. Your WordPress server may contact the provider to fetch a missing thumbnail. The browser connects to the player when the visitor clicks the play button or activates it with the keyboard.
 
-= Can I change the play button color? =
+= Which privacy mode does each player use? =
 
-Yes. The settings page includes a color picker for the overlay play button shown before the video is loaded.
+YouTube uses its privacy-enhanced player at `www.youtube-nocookie.com`. Vimeo uses `player.vimeo.com` with Do Not Track (`dnt=1`). Vimeo may still set essential security cookies and receive cookies already stored in the browser. [YouTube privacy-enhanced mode](https://support.google.com/youtube/answer/171780?hl=en) · [Vimeo player cookies](https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies).
 
-= What happens if a thumbnail cannot be downloaded? =
+= How do I embed an unlisted Vimeo video? =
 
-The plugin displays a local CSS fallback placeholder. Failed thumbnail download attempts are cached for 12 hours to avoid repeated server-side requests.
+Paste the full share link from Vimeo, including the privacy hash after the video ID. If you paste a player iframe, keep its `h` parameter. The plugin preserves the hash when requesting the thumbnail and opening the player. The video’s own embedding permissions still apply.
 
-= When are thumbnails downloaded? =
+= Does the plugin preserve YouTube playlists and video start times? =
 
-In the background, never during a visitor page load. When a placeholder is rendered without a cached thumbnail, it shows the CSS fallback and the thumbnail is fetched server-side via a same-site AJAX request, then appears automatically. Saving a post schedules missing thumbnails for background generation via WordPress cron. The admin scan tool also generates thumbnails.
+Yes. A YouTube embed keeps its playlist ID and its position when the URL includes an index. A playlist link without a specific video ID displays a play button on a plain background. Supported start times on YouTube and Vimeo links are passed to the player.
 
-= How do I test the privacy behavior? =
+= When are thumbnails downloaded, and what if one is missing? =
 
-1. Open a page with an enabled video embed over HTTPS. Open your browser’s Network panel and reload.
-2. Check that the thumbnail comes from your site and that the placeholder makes no requests to the video provider.
-3. Click the play button or focus it and press Enter. The iframe should load from `youtube-nocookie.com` or from `player.vimeo.com` with `dnt=1`.
-4. Check that the picture and elapsed time advance. If autoplay is disabled, use the player’s play control.
+Saving a post queues missing thumbnails for WordPress cron. On a page with a missing thumbnail, the browser can ask your site for it in the background. The server fetches the image and saves it in WordPress uploads. The play button is available while the image loads and stays available if the download fails.
+
+Failed downloads are held for 12 hours before another attempt. To retry sooner, use **Clear local thumbnail cache**, then **Scan content and generate missing thumbnails**. Clearing the cache removes all cached video thumbnails.
+
+= Can I change the play button color or hide the message? =
+
+Yes. In **Settings > Privacy Lite Video**, choose a **Play button color** or turn off **Consent text**. Both settings apply to the local placeholder. Hiding the message still leaves the player waiting for the visitor to activate it.
+
+= How do I check that click-to-load is working? =
+
+1. Open a page with a video from an enabled platform over HTTPS. Open the browser’s Network panel and reload.
+2. Before pressing play, check that the embed makes no requests to the video provider. If a thumbnail is available, its URL should point to your site.
+3. Click the play button or focus it and press Enter. Look for an iframe from `www.youtube-nocookie.com` or from `player.vimeo.com` with `dnt=1`.
+4. Check that the picture and elapsed time advance. If **Autoplay after click** is off, press play inside the loaded player.
 
 = Why does a Vimeo player open in Chrome but stay at the first frame on my local site? =
 
 Some Vimeo videos use encrypted playback. Open the WordPress page over HTTPS with a certificate your browser trusts. On a custom local domain served over HTTP, Chrome can display the player while the encrypted playback API is unavailable.
+
+= Does the plugin guarantee GDPR compliance? =
+
+No. The plugin controls when supported players load and provides suggested wording for the WordPress privacy policy guide. Site owners remain responsible for their privacy notices and consent setup.
+
+= Is this an official YouTube or Vimeo plugin? =
+
+This plugin is developed independently of YouTube, Google and Vimeo.
 
 == Screenshots ==
 
