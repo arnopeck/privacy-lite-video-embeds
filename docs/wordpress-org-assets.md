@@ -10,6 +10,10 @@ The visual identity should focus on speed, lightness and avoiding unnecessary sc
 
 Privacy is part of the product, but the main visual message should be performance-first: pages stay light, embedded videos are loaded only on demand.
 
+## Directory screenshots
+
+The [screenshot gallery](../README.md#screenshots) uses the numbered PNGs in [docs/screenshots](screenshots/). For the 1.1.0 directory release, copy these files to the plugin’s top-level SVN `assets/` directory, keeping the filenames and the numbered captions in `readme.txt` in the same order.
+
 ## Assets to create
 
 ### Banner

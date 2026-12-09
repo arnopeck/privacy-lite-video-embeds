@@ -57,6 +57,20 @@ Available options:
 - **Play button color**
   - Choose the overlay play button color shown before the video is loaded
 
+## Screenshots
+
+![WordPress settings with the YouTube and Vimeo switches enabled and the consent message visible.](docs/screenshots/screenshot-1.png)
+
+**YouTube before activation.** The Flamenco example uses a custom blue play button with the optional consent message turned off.
+
+![Flamenco YouTube thumbnail with a custom blue play button.](docs/screenshots/screenshot-2.png)
+
+**Vimeo before activation.** The thumbnail is served from WordPress. The optional message tells visitors when the player will load.
+
+![Vimeo thumbnail showing a woodland scene, a play button and the click-to-load message.](docs/screenshots/screenshot-3.png)
+
+Thumbnail from *Big Buck Bunny*, © 2008 Blender Foundation, displayed with the plugin’s play button and message. [Film credits](https://peach.blender.org/about/) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
 ## Thumbnail tools
 
 The settings page includes two tools.

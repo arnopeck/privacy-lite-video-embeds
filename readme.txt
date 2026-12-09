@@ -91,8 +91,9 @@ Some Vimeo videos use encrypted playback. Open the WordPress page over HTTPS wit
 
 == Screenshots ==
 
-1. Plugin settings page with privacy behavior notes, replacement options, play button color and thumbnail tools.
-2. Frontend YouTube placeholder before click, using a local thumbnail and customizable play button.
+1. Enable YouTube and Vimeo independently and configure the replacement scope, consent message, autoplay and play button color.
+2. YouTube before activation. The Flamenco thumbnail shows a custom blue play button with the consent message turned off.
+3. Vimeo before activation with a local thumbnail and the optional consent message. Thumbnail from Big Buck Bunny, © 2008 Blender Foundation, with the plugin controls overlaid. [Film credits](https://peach.blender.org/about/) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
 
