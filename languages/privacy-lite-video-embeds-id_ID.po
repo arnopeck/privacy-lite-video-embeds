@@ -1,27 +1,27 @@
-# Indonesian translation for Privacy Lite Video Embeds for YouTube.
+# Indonesian translation for Privacy Lite Video Embeds.
 # Copyright (C) 2026 Arno Peck
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Privacy Lite Video Embeds for YouTube 1.0.0\n"
+"Project-Id-Version: Privacy Lite Video Embeds 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/privacy-lite-"
 "video-embeds\n"
-"POT-Creation-Date: 2026-07-11T15:49:57+00:00\n"
-"PO-Revision-Date: 2026-06-09 20:00+0200\n"
+"POT-Creation-Date: 2026-12-13T14:12:13+00:00\n"
+"PO-Revision-Date: 2026-12-13 15:13+0100\n"
 "Last-Translator: Arno Peck <arnopeck@gmail.com>\n"
 "Language-Team: Indonesian\n"
 "Language: id_ID\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: privacy-lite-video-embeds\n"
 
 #. Plugin Name of the plugin
-#: privacy-lite-video-embeds.php privacy-lite-video-embeds.php:155
-#: privacy-lite-video-embeds.php:170
-msgid "Privacy Lite Video Embeds for YouTube"
-msgstr "Penyematan Video Privacy Lite untuk YouTube"
+#: privacy-lite-video-embeds.php privacy-lite-video-embeds.php:166
+#: privacy-lite-video-embeds.php:167 privacy-lite-video-embeds.php:181
+msgid "Privacy Lite Video Embeds"
+msgstr "Privacy Lite Video Embeds"
 
 #. Plugin URI of the plugin
 #: privacy-lite-video-embeds.php
@@ -31,11 +31,11 @@ msgstr "https://github.com/arnopeck/privacy-lite-video-embeds"
 #. Description of the plugin
 #: privacy-lite-video-embeds.php
 msgid ""
-"Replaces video embeds from YouTube with local thumbnails and loads the "
-"youtube-nocookie player only after user interaction."
+"Lightweight, privacy-friendly video embeds for YouTube and Vimeo with local "
+"thumbnails and click-to-load players."
 msgstr ""
-"Mengganti sematan video dari YouTube dengan thumbnail lokal dan memuat "
-"pemutar youtube-nocookie hanya setelah interaksi pengguna."
+"Sematan video YouTube dan Vimeo yang ringan dan menjaga privasi, dengan "
+"gambar mini lokal dan pemutar yang dimuat saat diklik."
 
 #. Author of the plugin
 #: privacy-lite-video-embeds.php
@@ -47,111 +47,105 @@ msgstr "Arno Peck"
 msgid "https://github.com/arnopeck"
 msgstr "https://github.com/arnopeck"
 
-#: privacy-lite-video-embeds.php:106
+#: privacy-lite-video-embeds.php:116
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: privacy-lite-video-embeds.php:124
+#: privacy-lite-video-embeds.php:134
 msgid "Click-to-load video embeds"
 msgstr "Penyematan video klik untuk memuat"
 
-#: privacy-lite-video-embeds.php:126
+#: privacy-lite-video-embeds.php:136
 msgid ""
-"Replace video embeds from YouTube with local thumbnails and load the video "
-"player only after click."
+"Choose which video platforms use local thumbnails and click-to-load players."
 msgstr ""
-"Ganti sematan video dari YouTube dengan thumbnail lokal dan muat pemutar "
-"video hanya setelah mengklik."
+"Pilih platform video yang menggunakan gambar mini lokal dan memuat pemutar "
+"setelah diklik."
 
-#: privacy-lite-video-embeds.php:131
+#: privacy-lite-video-embeds.php:141
+msgid "Video platforms"
+msgstr "Platform video"
+
+#: privacy-lite-video-embeds.php:142
 msgid "Replacement scope"
 msgstr "Ruang lingkup penggantian"
 
-#: privacy-lite-video-embeds.php:132
+#: privacy-lite-video-embeds.php:143
 msgid "Consent text"
 msgstr "Teks persetujuan"
 
-#: privacy-lite-video-embeds.php:133
+#: privacy-lite-video-embeds.php:144
 msgid "Consent message"
 msgstr "Pesan izin"
 
-#: privacy-lite-video-embeds.php:134
+#: privacy-lite-video-embeds.php:145
 msgid "Autoplay after click"
 msgstr "Putar otomatis setelah klik"
 
-#: privacy-lite-video-embeds.php:135
+#: privacy-lite-video-embeds.php:146
 msgid "Play button color"
 msgstr "Warna tombol putar"
 
-#: privacy-lite-video-embeds.php:144
+#: privacy-lite-video-embeds.php:155
 msgid ""
-"This site uses Privacy Lite Video Embeds for YouTube to display YouTube "
-"videos with a local placeholder. Before a visitor clicks a video "
-"placeholder, the visitor browser does not load the YouTube player or remote "
-"YouTube thumbnails. If the visitor chooses to play a video, the YouTube "
-"player is loaded from the privacy-enhanced youtube-nocookie.com domain and "
-"YouTube/Google may process data according to their own terms and privacy "
-"policy."
+"This site uses local placeholders for enabled YouTube or Vimeo embeds. "
+"Thumbnails can be requested by our server and cached locally. After you "
+"click, your browser connects to the selected provider. YouTube uses its "
+"privacy-enhanced player. Vimeo uses Do Not Track but may still use essential "
+"cookies and receive existing cookies."
 msgstr ""
-"Situs ini menggunakan Privacy Lite Video Embeds untuk YouTube untuk "
-"menampilkan video YouTube dengan placeholder lokal. Sebelum pengunjung "
-"mengklik placeholder video, browser pengunjung tidak memuat pemutar YouTube "
-"atau thumbnail YouTube jarak jauh. Jika pengunjung memilih untuk memutar "
-"video, pemutar YouTube akan dimuat dari domain youtube-nocookie.com yang "
-"ditingkatkan privasi dan YouTube/Google dapat memproses data sesuai dengan "
-"persyaratan dan kebijakan privasi mereka sendiri."
+"Situs ini menggunakan pengganti lokal untuk sematan YouTube atau Vimeo yang "
+"diaktifkan. Server kami dapat meminta gambar mini dan menyimpannya dalam "
+"cache lokal. Setelah Anda mengeklik, peramban Anda terhubung ke penyedia "
+"yang dipilih. YouTube menggunakan pemutar dengan mode privasi yang "
+"ditingkatkan. Vimeo menggunakan Do Not Track, tetapi masih dapat menggunakan "
+"kuki penting dan menerima kuki yang sudah ada."
 
-#: privacy-lite-video-embeds.php:156
-msgid "Privacy Lite Video"
-msgstr "Privacy Lite Video"
+#: privacy-lite-video-embeds.php:182
+msgid "Click-to-load players for YouTube and Vimeo."
+msgstr "Pemutar YouTube dan Vimeo dimuat setelah diklik."
 
-#: privacy-lite-video-embeds.php:171
-msgid "Fast video embeds for YouTube. Nothing loads until click."
-msgstr ""
-"Penyematan video cepat untuk YouTube. Tidak ada yang dimuat sampai klik."
-
-#: privacy-lite-video-embeds.php:177
+#: privacy-lite-video-embeds.php:188
 msgid "Privacy behavior"
 msgstr "Perilaku privasi"
 
-#: privacy-lite-video-embeds.php:178
+#: privacy-lite-video-embeds.php:189
 msgid ""
-"Before click, the frontend loads only local HTML, CSS, JavaScript and "
-"locally cached thumbnails. YouTube is loaded from youtube-nocookie.com only "
-"after the visitor clicks the placeholder."
+"Enabled players load after a click. YouTube uses youtube-nocookie.com. Vimeo "
+"uses Do Not Track (DNT) and may still use essential cookies."
 msgstr ""
-"Sebelum mengklik, frontend hanya memuat HTML lokal, CSS, JavaScript, dan "
-"thumbnail yang di-cache secara lokal. YouTube dimuat dari youtube-"
-"nocookie.com hanya setelah pengunjung mengklik placeholder."
+"Pemutar yang diaktifkan dimuat setelah diklik. YouTube menggunakan youtube-"
+"nocookie.com. Vimeo menggunakan Do Not Track (DNT) dan masih dapat "
+"menggunakan kuki penting."
 
-#: privacy-lite-video-embeds.php:179
+#: privacy-lite-video-embeds.php:190
 msgid ""
-"To verify this, open your browser Network panel and reload a page with a "
-"YouTube embed: before the click there should be no third-party video player "
-"requests initiated by this plugin."
+"To verify this, open your browser Network panel and reload a page with an "
+"enabled video embed: before the click there should be no third-party video "
+"player requests initiated by this plugin."
 msgstr ""
-"Untuk memverifikasi ini, buka panel jaringan browser Anda dan muat ulang "
-"halaman dengan penyematan YouTube: sebelum klik seharusnya tidak ada "
-"permintaan pemutar video pihak ketiga yang dimulai oleh plugin ini."
+"Untuk memeriksanya, buka panel Jaringan di peramban lalu muat ulang halaman "
+"dengan sematan video yang diaktifkan. Sebelum Anda mengeklik, plugin ini "
+"seharusnya tidak mengirim permintaan ke pemutar video pihak ketiga."
 
-#: privacy-lite-video-embeds.php:196
+#: privacy-lite-video-embeds.php:207
 msgid "Thumbnail tools"
 msgstr "Alat thumbnail"
 
-#: privacy-lite-video-embeds.php:197
+#: privacy-lite-video-embeds.php:208
 msgid ""
 "Use these tools for existing content, troubleshooting, or after changing "
-"many YouTube embeds."
+"video embeds."
 msgstr ""
-"Gunakan alat ini untuk konten yang ada, pemecahan masalah, atau setelah "
-"mengubah banyak penyematan YouTube."
+"Gunakan alat ini untuk konten yang sudah ada, pemecahan masalah, atau "
+"setelah mengubah sematan video."
 
-#: privacy-lite-video-embeds.php:202
+#: privacy-lite-video-embeds.php:213
 msgid "Scan content and generate missing thumbnails"
 msgstr "Memindai konten dan membuat thumbnail yang hilang"
 
 #. translators: %d: maximum number of published public posts/pages scanned per run.
-#: privacy-lite-video-embeds.php:207
+#: privacy-lite-video-embeds.php:218
 #, php-format
 msgid ""
 "Scans up to %d published public posts/pages per run and downloads missing "
@@ -161,15 +155,15 @@ msgstr ""
 "dan mengunduh thumbnail lokal yang hilang. Menjalankan ulang akan "
 "melanjutkan dari titik terakhir proses sebelumnya berhenti."
 
-#: privacy-lite-video-embeds.php:219
+#: privacy-lite-video-embeds.php:230
 msgid "Clear local thumbnail cache"
 msgstr "Hapus cache thumbnail lokal"
 
-#: privacy-lite-video-embeds.php:224
-msgid "Delete all locally cached YouTube thumbnails?"
-msgstr "Menghapus semua thumbnail YouTube yang di-cache secara lokal?"
+#: privacy-lite-video-embeds.php:235
+msgid "Delete all locally cached video thumbnails?"
+msgstr "Hapus semua gambar mini video dari cache lokal?"
 
-#: privacy-lite-video-embeds.php:228
+#: privacy-lite-video-embeds.php:239
 msgid ""
 "Deletes locally cached thumbnail files and clears failed-download retry "
 "markers. Thumbnails will be regenerated when content is scanned, saved, or "
@@ -179,45 +173,53 @@ msgstr ""
 "coba ulang yang gagal diunduh. Thumbnail akan dibuat ulang saat konten "
 "dipindai, disimpan, atau dilihat."
 
-#: privacy-lite-video-embeds.php:239
-msgid "Only Gutenberg YouTube embed blocks"
-msgstr "Hanya blok sematan YouTube Gutenberg"
-
-#: privacy-lite-video-embeds.php:240
-msgid "All YouTube videos found in content"
-msgstr "Semua video YouTube ditemukan dalam konten"
-
-#: privacy-lite-video-embeds.php:242
+#: privacy-lite-video-embeds.php:257
 msgid ""
-"Use “All” to also replace classic oEmbeds and manually pasted YouTube "
-"iframes."
+"Enable click-to-load for each platform. Disabled platforms use their "
+"original embeds."
 msgstr ""
-"Gunakan \"Semua\" untuk juga mengganti oEmbeds klasik dan iframe YouTube "
-"yang ditempelkan secara manual."
+"Aktifkan pemuatan saat diklik untuk setiap platform. Platform yang "
+"dinonaktifkan tetap menggunakan sematan aslinya."
 
-#: privacy-lite-video-embeds.php:251
+#: privacy-lite-video-embeds.php:264
+msgid "Only Gutenberg video embed blocks"
+msgstr "Hanya blok sematan video Gutenberg"
+
+#: privacy-lite-video-embeds.php:265
+msgid "All supported videos in content"
+msgstr "Semua video yang didukung dalam konten"
+
+#: privacy-lite-video-embeds.php:267
+msgid ""
+"Choose “All” to include classic oEmbeds, pasted iframes, [video] shortcodes "
+"and Cover video backgrounds."
+msgstr ""
+"Pilih “Semua” untuk menyertakan oEmbed klasik, iframe yang ditempel, "
+"shortcode [video], dan video latar belakang blok Sampul."
+
+#: privacy-lite-video-embeds.php:276
 msgid "Show a short privacy message inside the placeholder."
 msgstr "Tampilkan pesan privasi singkat di dalam placeholder."
 
-#: privacy-lite-video-embeds.php:260
+#: privacy-lite-video-embeds.php:285
 msgid "Displayed only if the consent text option is enabled."
 msgstr "Ditampilkan hanya jika opsi teks izin diaktifkan."
 
-#: privacy-lite-video-embeds.php:269
+#: privacy-lite-video-embeds.php:294
 msgid "Start playback immediately after the user clicks the placeholder."
 msgstr "Mulai pemutaran segera setelah pengguna mengklik placeholder."
 
-#: privacy-lite-video-embeds.php:278
+#: privacy-lite-video-embeds.php:303
 msgid "Choose the overlay play button color shown before the video is loaded."
 msgstr ""
 "Pilih warna tombol putar overlay yang ditampilkan sebelum video dimuat."
 
-#: privacy-lite-video-embeds.php:304 privacy-lite-video-embeds.php:330
+#: privacy-lite-video-embeds.php:333 privacy-lite-video-embeds.php:359
 msgid "You do not have permission to run this tool."
 msgstr "Anda tidak memiliki izin untuk menjalankan alat ini."
 
 #. translators: 1: posts scanned, 2: videos found, 3: existing thumbnails, 4: generated thumbnails, 5: failed or unavailable thumbnails.
-#: privacy-lite-video-embeds.php:443
+#: privacy-lite-video-embeds.php:550
 #, php-format
 msgid ""
 "Scan complete. Posts scanned: %1$d. Videos found: %2$d. Existing thumbnails: "
@@ -227,29 +229,37 @@ msgstr ""
 "Thumbnail yang ada: %3$d. Dihasilkan: %4$d. Gagal atau tidak tersedia: %5$d."
 
 #. translators: %d: number of deleted local thumbnail files.
-#: privacy-lite-video-embeds.php:465
+#: privacy-lite-video-embeds.php:572
 #, php-format
 msgid "Local thumbnail cache cleared. Deleted files: %d."
 msgstr "Cache thumbnail lokal dihapus. File yang dihapus: %d."
 
-#: privacy-lite-video-embeds.php:490
+#: privacy-lite-video-embeds.php:597
 msgid "Support development"
 msgstr "Mendukung pengembangan"
 
-#: privacy-lite-video-embeds.php:491
+#: privacy-lite-video-embeds.php:598
 msgid "Buy me a coffee on Ko-fi"
 msgstr "Belikan saya kopi di Ko-fi"
 
 #. translators: %s: video title.
-#: privacy-lite-video-embeds.php:580
+#: privacy-lite-video-embeds.php:681
 #, php-format
 msgid "Play video: %s"
 msgstr "Putar video: %s"
 
-#: privacy-lite-video-embeds.php:582
+#: privacy-lite-video-embeds.php:683
+msgid "Play Vimeo video"
+msgstr "Putar video Vimeo"
+
+#: privacy-lite-video-embeds.php:683
 msgid "Play YouTube video"
 msgstr "Putar video YouTube"
 
-#: privacy-lite-video-embeds.php:851
+#: privacy-lite-video-embeds.php:689
 msgid "The video is loaded from YouTube only after your click."
 msgstr "Video dimuat dari YouTube hanya setelah Anda mengklik."
+
+#: privacy-lite-video-embeds.php:691 privacy-lite-video-embeds.php:1084
+msgid "The video player loads only after your click."
+msgstr "Pemutar video hanya dimuat setelah Anda mengeklik."

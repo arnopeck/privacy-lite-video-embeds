@@ -4,6 +4,7 @@
   function buildEmbedUrl(wrapper, provider) {
     var videoId = wrapper.getAttribute('data-plve-video-id');
     var autoplay = wrapper.getAttribute('data-plve-autoplay') === '1';
+    var cover = wrapper.classList.contains('plve-video--cover');
     var start = parseInt(wrapper.getAttribute('data-plve-start'), 10) || 0;
     if (provider === 'vimeo') {
       if (!/^[1-9][0-9]{0,15}$/.test(videoId)) {
@@ -11,6 +12,9 @@
       }
       var hash = wrapper.getAttribute('data-plve-hash');
       var vimeoParams = ['dnt=1'];
+      if (cover) {
+        vimeoParams.push('muted=1', 'loop=1');
+      }
       if (hash) {
         vimeoParams.push('h=' + encodeURIComponent(hash));
       }
@@ -36,6 +40,12 @@
 
     if (autoplay) {
       params.unshift('autoplay=1');
+    }
+    if (cover) {
+      params.push('mute=1', 'loop=1');
+      if (!list && videoId) {
+        params.push('playlist=' + encodeURIComponent(videoId));
+      }
     }
 
     if (start > 0) {

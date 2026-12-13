@@ -1,27 +1,27 @@
-# Japanese translation for Privacy Lite Video Embeds for YouTube.
+# Japanese translation for Privacy Lite Video Embeds.
 # Copyright (C) 2026 Arno Peck
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Privacy Lite Video Embeds for YouTube 1.0.0\n"
+"Project-Id-Version: Privacy Lite Video Embeds 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/privacy-lite-"
 "video-embeds\n"
-"POT-Creation-Date: 2026-07-11T15:49:57+00:00\n"
-"PO-Revision-Date: 2026-06-09 19:59+0200\n"
+"POT-Creation-Date: 2026-12-13T14:12:13+00:00\n"
+"PO-Revision-Date: 2026-12-13 15:13+0100\n"
 "Last-Translator: Arno Peck <arnopeck@gmail.com>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: privacy-lite-video-embeds\n"
 
 #. Plugin Name of the plugin
-#: privacy-lite-video-embeds.php privacy-lite-video-embeds.php:155
-#: privacy-lite-video-embeds.php:170
-msgid "Privacy Lite Video Embeds for YouTube"
-msgstr "YouTube用のPrivacy Liteビデオ埋め込み"
+#: privacy-lite-video-embeds.php privacy-lite-video-embeds.php:166
+#: privacy-lite-video-embeds.php:167 privacy-lite-video-embeds.php:181
+msgid "Privacy Lite Video Embeds"
+msgstr "Privacy Lite Video Embeds"
 
 #. Plugin URI of the plugin
 #: privacy-lite-video-embeds.php
@@ -31,11 +31,11 @@ msgstr "https://github.com/arnopeck/privacy-lite-video-embeds"
 #. Description of the plugin
 #: privacy-lite-video-embeds.php
 msgid ""
-"Replaces video embeds from YouTube with local thumbnails and loads the "
-"youtube-nocookie player only after user interaction."
+"Lightweight, privacy-friendly video embeds for YouTube and Vimeo with local "
+"thumbnails and click-to-load players."
 msgstr ""
-"YouTubeの動画埋め込みをローカルサムネイルに置き換え、ユーザー操作後にのみ"
-"youtube-nocookieプレーヤーを読み込みます。"
+"YouTube と Vimeo の動画を軽量でプライバシーに配慮した方法で埋め込みます。ロー"
+"カルのサムネイルを表示し、クリック時にプレーヤーを読み込みます。"
 
 #. Author of the plugin
 #: privacy-lite-video-embeds.php
@@ -47,109 +47,105 @@ msgstr "アルノ・ペック"
 msgid "https://github.com/arnopeck"
 msgstr "https://github.com/arnopeck"
 
-#: privacy-lite-video-embeds.php:106
+#: privacy-lite-video-embeds.php:116
 msgid "Settings"
 msgstr "設定"
 
-#: privacy-lite-video-embeds.php:124
+#: privacy-lite-video-embeds.php:134
 msgid "Click-to-load video embeds"
 msgstr "クリックで読み込みするビデオ埋め込み"
 
-#: privacy-lite-video-embeds.php:126
+#: privacy-lite-video-embeds.php:136
 msgid ""
-"Replace video embeds from YouTube with local thumbnails and load the video "
-"player only after click."
+"Choose which video platforms use local thumbnails and click-to-load players."
 msgstr ""
-"YouTubeの動画埋め込みをローカルサムネイルに置き換え、クリック後にのみ動画プ"
-"レーヤーを読み込みます。"
+"ローカルのサムネイルを表示し、クリック時にプレーヤーを読み込む動画サービスを"
+"選択します。"
 
-#: privacy-lite-video-embeds.php:131
+#: privacy-lite-video-embeds.php:141
+msgid "Video platforms"
+msgstr "動画サービス"
+
+#: privacy-lite-video-embeds.php:142
 msgid "Replacement scope"
 msgstr "代替スコープ"
 
-#: privacy-lite-video-embeds.php:132
+#: privacy-lite-video-embeds.php:143
 msgid "Consent text"
 msgstr "同意文"
 
-#: privacy-lite-video-embeds.php:133
+#: privacy-lite-video-embeds.php:144
 msgid "Consent message"
 msgstr "同意メッセージ"
 
-#: privacy-lite-video-embeds.php:134
+#: privacy-lite-video-embeds.php:145
 msgid "Autoplay after click"
 msgstr "クリック後の自動再生"
 
-#: privacy-lite-video-embeds.php:135
+#: privacy-lite-video-embeds.php:146
 msgid "Play button color"
 msgstr "再生ボタンの色"
 
-#: privacy-lite-video-embeds.php:144
+#: privacy-lite-video-embeds.php:155
 msgid ""
-"This site uses Privacy Lite Video Embeds for YouTube to display YouTube "
-"videos with a local placeholder. Before a visitor clicks a video "
-"placeholder, the visitor browser does not load the YouTube player or remote "
-"YouTube thumbnails. If the visitor chooses to play a video, the YouTube "
-"player is loaded from the privacy-enhanced youtube-nocookie.com domain and "
-"YouTube/Google may process data according to their own terms and privacy "
-"policy."
+"This site uses local placeholders for enabled YouTube or Vimeo embeds. "
+"Thumbnails can be requested by our server and cached locally. After you "
+"click, your browser connects to the selected provider. YouTube uses its "
+"privacy-enhanced player. Vimeo uses Do Not Track but may still use essential "
+"cookies and receive existing cookies."
 msgstr ""
-"このサイトは、Privacy Lite Video Embeds for YouTubeを使い、ローカルのプレース"
-"ホルダーでYouTube動画を表示します。訪問者が動画のプレースホルダーをクリックす"
-"る前に、訪問者ブラウザはYouTubeプレーヤーやリモートのYouTubeサムネイルを読み"
-"込みません。訪問者が動画を再生を選択すると、YouTubeプレーヤーはプライバシー強"
-"化されたドメインから読み込み youtube-nocookie.com、YouTubeやGoogleはそれぞれ"
-"の利用規約やプライバシーポリシーに従ってデータを処理することがあります。"
+"このサイトでは、有効にした YouTube または Vimeo の埋め込み動画にローカルのプ"
+"レースホルダーを使用しています。当サイトのサーバーはサムネイルを取得してロー"
+"カルにキャッシュする場合があります。クリックすると、ブラウザーが該当の動画"
+"サービスに接続します。YouTube ではプライバシー強化モードを使用します。Vimeo "
+"では Do Not Track を使用しますが、必須の Cookie を使用したり、既存の Cookie "
+"を受け取ったりする場合があります。"
 
-#: privacy-lite-video-embeds.php:156
-msgid "Privacy Lite Video"
-msgstr "プライバシーライトビデオ"
+#: privacy-lite-video-embeds.php:182
+msgid "Click-to-load players for YouTube and Vimeo."
+msgstr "YouTube と Vimeo のプレーヤーをクリック時に読み込みます。"
 
-#: privacy-lite-video-embeds.php:171
-msgid "Fast video embeds for YouTube. Nothing loads until click."
-msgstr "YouTube用の高速動画埋め込み。クリックするまで何も読み込まれません。"
-
-#: privacy-lite-video-embeds.php:177
+#: privacy-lite-video-embeds.php:188
 msgid "Privacy behavior"
 msgstr "プライバシーの行動"
 
-#: privacy-lite-video-embeds.php:178
+#: privacy-lite-video-embeds.php:189
 msgid ""
-"Before click, the frontend loads only local HTML, CSS, JavaScript and "
-"locally cached thumbnails. YouTube is loaded from youtube-nocookie.com only "
-"after the visitor clicks the placeholder."
+"Enabled players load after a click. YouTube uses youtube-nocookie.com. Vimeo "
+"uses Do Not Track (DNT) and may still use essential cookies."
 msgstr ""
-"クリック前には、フロントエンドはローカルのHTML、CSS、JavaScript、そしてローカ"
-"ルキャッシュされたサムネイルのみを読み込みます。YouTubeは訪問者がプレースホル"
-"ダーをクリックした後 youtube-nocookie.com から読み込みます。"
+"有効にしたプレーヤーはクリック後に読み込まれます。YouTube には youtube-"
+"nocookie.com を使用します。Vimeo では Do Not Track (DNT) を使用しますが、必須"
+"の Cookie が使用される場合があります。"
 
-#: privacy-lite-video-embeds.php:179
+#: privacy-lite-video-embeds.php:190
 msgid ""
-"To verify this, open your browser Network panel and reload a page with a "
-"YouTube embed: before the click there should be no third-party video player "
-"requests initiated by this plugin."
+"To verify this, open your browser Network panel and reload a page with an "
+"enabled video embed: before the click there should be no third-party video "
+"player requests initiated by this plugin."
 msgstr ""
-"これを確認するために、ブラウザのネットワークパネルを開き、YouTube埋め込みのあ"
-"るページを再読み込みしてください。クリック前にこのプラグインによるサードパー"
-"ティの動画プレイヤーリクエストは発生しません。"
+"確認するにはブラウザーのネットワークパネルを開き、有効にしたサービスの動画が"
+"埋め込まれたページを再読み込みしてください。クリック前は、このプラグインから"
+"外部の動画プレーヤーへのリクエストは発生しません。"
 
-#: privacy-lite-video-embeds.php:196
+#: privacy-lite-video-embeds.php:207
 msgid "Thumbnail tools"
 msgstr "サムネイルツール"
 
-#: privacy-lite-video-embeds.php:197
+#: privacy-lite-video-embeds.php:208
 msgid ""
 "Use these tools for existing content, troubleshooting, or after changing "
-"many YouTube embeds."
+"video embeds."
 msgstr ""
-"既存のコンテンツやトラブルシューティング、または多くのYouTube埋め込み映像を変"
-"更した後にこれらのツールを活用しましょう。"
+"既存のコンテンツの処理やトラブルシューティング、埋め込み動画の変更後にこれら"
+"のツールをご利用ください。"
 
-#: privacy-lite-video-embeds.php:202
+#: privacy-lite-video-embeds.php:213
 msgid "Scan content and generate missing thumbnails"
 msgstr "コンテンツをスキャンし、サムネイルが欠けている部分を生成します"
 
 #. translators: %d: maximum number of published public posts/pages scanned per run.
-#: privacy-lite-video-embeds.php:207
+#: privacy-lite-video-embeds.php:218
 #, php-format
 msgid ""
 "Scans up to %d published public posts/pages per run and downloads missing "
@@ -159,15 +155,15 @@ msgstr ""
 "が欠けているものをダウンロードします。繰り返し実行すると、前回の実行が停止し"
 "た位置から続行されます。"
 
-#: privacy-lite-video-embeds.php:219
+#: privacy-lite-video-embeds.php:230
 msgid "Clear local thumbnail cache"
 msgstr "ローカルサムネイルキャッシュをクリア"
 
-#: privacy-lite-video-embeds.php:224
-msgid "Delete all locally cached YouTube thumbnails?"
-msgstr "ローカルにキャッシュされているYouTubeのサムネイルをすべて削除する?"
+#: privacy-lite-video-embeds.php:235
+msgid "Delete all locally cached video thumbnails?"
+msgstr "ローカルにキャッシュした動画のサムネイルをすべて削除しますか ?"
 
-#: privacy-lite-video-embeds.php:228
+#: privacy-lite-video-embeds.php:239
 msgid ""
 "Deletes locally cached thumbnail files and clears failed-download retry "
 "markers. Thumbnails will be regenerated when content is scanned, saved, or "
@@ -177,44 +173,52 @@ msgstr ""
 "再試行マーカーを消去します。サムネイルは、スキャン、保存、閲覧時に再生成され"
 "ます。"
 
-#: privacy-lite-video-embeds.php:239
-msgid "Only Gutenberg YouTube embed blocks"
-msgstr "GutenbergのYouTubeだけがブロックを埋め込んでいます"
-
-#: privacy-lite-video-embeds.php:240
-msgid "All YouTube videos found in content"
-msgstr "コンテンツに含まれるすべてのYouTube動画"
-
-#: privacy-lite-video-embeds.php:242
+#: privacy-lite-video-embeds.php:257
 msgid ""
-"Use “All” to also replace classic oEmbeds and manually pasted YouTube "
-"iframes."
+"Enable click-to-load for each platform. Disabled platforms use their "
+"original embeds."
 msgstr ""
-"「All」を使って、クラシックなoEmbedや手動で貼り付けたYouTubeのiframeも置き換"
-"えてください。"
+"サービスごとにクリック時の読み込みを有効にできます。無効にしたサービスでは元"
+"の埋め込みが使われます。"
 
-#: privacy-lite-video-embeds.php:251
+#: privacy-lite-video-embeds.php:264
+msgid "Only Gutenberg video embed blocks"
+msgstr "Gutenberg の動画埋め込みブロックのみ"
+
+#: privacy-lite-video-embeds.php:265
+msgid "All supported videos in content"
+msgstr "コンテンツ内の対応するすべての動画"
+
+#: privacy-lite-video-embeds.php:267
+msgid ""
+"Choose “All” to include classic oEmbeds, pasted iframes, [video] shortcodes "
+"and Cover video backgrounds."
+msgstr ""
+"「すべて」を選択すると、従来の oEmbed、貼り付けた iframe、[video] ショート"
+"コード、カバーブロックの背景動画も対象になります。"
+
+#: privacy-lite-video-embeds.php:276
 msgid "Show a short privacy message inside the placeholder."
 msgstr "プレースホルダー内に短いプライバシーメッセージを表示してください。"
 
-#: privacy-lite-video-embeds.php:260
+#: privacy-lite-video-embeds.php:285
 msgid "Displayed only if the consent text option is enabled."
 msgstr "同意テキストオプションが有効の場合のみ表示されます。"
 
-#: privacy-lite-video-embeds.php:269
+#: privacy-lite-video-embeds.php:294
 msgid "Start playback immediately after the user clicks the placeholder."
 msgstr "ユーザーがプレースホルダーをクリックした直後に再生を開始します。"
 
-#: privacy-lite-video-embeds.php:278
+#: privacy-lite-video-embeds.php:303
 msgid "Choose the overlay play button color shown before the video is loaded."
 msgstr "動画が読み込まれる前に表示されるオーバーレイ再生ボタンの色を選びます。"
 
-#: privacy-lite-video-embeds.php:304 privacy-lite-video-embeds.php:330
+#: privacy-lite-video-embeds.php:333 privacy-lite-video-embeds.php:359
 msgid "You do not have permission to run this tool."
 msgstr "このツールを実行する権限はありません。"
 
 #. translators: 1: posts scanned, 2: videos found, 3: existing thumbnails, 4: generated thumbnails, 5: failed or unavailable thumbnails.
-#: privacy-lite-video-embeds.php:443
+#: privacy-lite-video-embeds.php:550
 #, php-format
 msgid ""
 "Scan complete. Posts scanned: %1$d. Videos found: %2$d. Existing thumbnails: "
@@ -224,30 +228,38 @@ msgstr ""
 "ル:%3$d。生成済み:%4$d。失敗または利用不可:%5$d。"
 
 #. translators: %d: number of deleted local thumbnail files.
-#: privacy-lite-video-embeds.php:465
+#: privacy-lite-video-embeds.php:572
 #, php-format
 msgid "Local thumbnail cache cleared. Deleted files: %d."
 msgstr ""
 "ローカルサムネイルキャッシュがクリアされました。削除されたファイル:%d。"
 
-#: privacy-lite-video-embeds.php:490
+#: privacy-lite-video-embeds.php:597
 msgid "Support development"
 msgstr "サポート開発"
 
-#: privacy-lite-video-embeds.php:491
+#: privacy-lite-video-embeds.php:598
 msgid "Buy me a coffee on Ko-fi"
 msgstr "Ko-fiでコーヒーをおごって"
 
 #. translators: %s: video title.
-#: privacy-lite-video-embeds.php:580
+#: privacy-lite-video-embeds.php:681
 #, php-format
 msgid "Play video: %s"
 msgstr "動画再生:%s"
 
-#: privacy-lite-video-embeds.php:582
+#: privacy-lite-video-embeds.php:683
+msgid "Play Vimeo video"
+msgstr "Vimeo 動画を再生"
+
+#: privacy-lite-video-embeds.php:683
 msgid "Play YouTube video"
 msgstr "YouTube動画を再生"
 
-#: privacy-lite-video-embeds.php:851
+#: privacy-lite-video-embeds.php:689
 msgid "The video is loaded from YouTube only after your click."
 msgstr "動画はクリック後にのみYouTubeから読み込みます。"
+
+#: privacy-lite-video-embeds.php:691 privacy-lite-video-embeds.php:1084
+msgid "The video player loads only after your click."
+msgstr "動画プレーヤーはクリック後にのみ読み込まれます。"

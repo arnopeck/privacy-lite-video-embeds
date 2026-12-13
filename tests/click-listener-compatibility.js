@@ -91,3 +91,21 @@ assert.equal(vimeo.searchParams.get('h'), 'f1a2b3c4d5');
 assert.notEqual(vimeo.searchParams.get('autoplay'), '1');
 assert.equal(vimeo.hash, '#t=12s');
 console.log('PASS Vimeo DNT, unlisted hash, autoplay preference and start time');
+
+for (const provider of ['youtube', 'vimeo']) {
+  classes.clear();
+  classes.add('plve-video--cover');
+  wrapper.getAttribute = name => ({
+    'data-plve-provider': provider,
+    'data-plve-video-id': provider === 'youtube' ? 'M7lc1UVf-VE' : '76979871',
+    'data-plve-autoplay': '1'
+  })[name] || null;
+  clickHandler(event);
+  timers.shift()();
+  const params = new URL(insertedIframe.src).searchParams;
+  assert.equal(params.get(provider === 'youtube' ? 'mute' : 'muted'), '1');
+  assert.equal(params.get('loop'), '1');
+  if (provider === 'youtube') assert.equal(params.get('playlist'), 'M7lc1UVf-VE');
+  if (provider === 'vimeo') assert.equal(params.get('dnt'), '1');
+}
+console.log('PASS Cover playback is muted and loops');

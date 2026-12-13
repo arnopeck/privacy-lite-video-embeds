@@ -1,27 +1,27 @@
-# Hindi translation for Privacy Lite Video Embeds for YouTube.
+# Hindi translation for Privacy Lite Video Embeds.
 # Copyright (C) 2026 Arno Peck
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Privacy Lite Video Embeds for YouTube 1.0.0\n"
+"Project-Id-Version: Privacy Lite Video Embeds 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/privacy-lite-"
 "video-embeds\n"
-"POT-Creation-Date: 2026-07-11T15:49:57+00:00\n"
-"PO-Revision-Date: 2026-06-09 20:00+0200\n"
+"POT-Creation-Date: 2026-12-13T14:12:13+00:00\n"
+"PO-Revision-Date: 2026-12-13 15:13+0100\n"
 "Last-Translator: Arno Peck <arnopeck@gmail.com>\n"
 "Language-Team: Hindi\n"
 "Language: hi_IN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: privacy-lite-video-embeds\n"
 
 #. Plugin Name of the plugin
-#: privacy-lite-video-embeds.php privacy-lite-video-embeds.php:155
-#: privacy-lite-video-embeds.php:170
-msgid "Privacy Lite Video Embeds for YouTube"
-msgstr "YouTube के लिए गोपनीयता लाइट वीडियो एम्बेड"
+#: privacy-lite-video-embeds.php privacy-lite-video-embeds.php:166
+#: privacy-lite-video-embeds.php:167 privacy-lite-video-embeds.php:181
+msgid "Privacy Lite Video Embeds"
+msgstr "Privacy Lite Video Embeds"
 
 #. Plugin URI of the plugin
 #: privacy-lite-video-embeds.php
@@ -31,11 +31,11 @@ msgstr "https://github.com/arnopeck/privacy-lite-video-embeds"
 #. Description of the plugin
 #: privacy-lite-video-embeds.php
 msgid ""
-"Replaces video embeds from YouTube with local thumbnails and loads the "
-"youtube-nocookie player only after user interaction."
+"Lightweight, privacy-friendly video embeds for YouTube and Vimeo with local "
+"thumbnails and click-to-load players."
 msgstr ""
-"YouTube से वीडियो एम्बेड को स्थानीय थंबनेल से बदल देता है और उपयोगकर्ता इंटरैक्शन के बाद "
-"ही youtube-nocookie प्लेयर लोड करता है."
+"YouTube और Vimeo वीडियो को हल्के और गोपनीयता के अनुकूल तरीके से एम्बेड करें। थंबनेल "
+"स्थानीय होते हैं और प्लेयर क्लिक करने पर लोड होते हैं।"
 
 #. Author of the plugin
 #: privacy-lite-video-embeds.php
@@ -47,108 +47,103 @@ msgstr "अर्नो पेक"
 msgid "https://github.com/arnopeck"
 msgstr "https://github.com/arnopeck"
 
-#: privacy-lite-video-embeds.php:106
+#: privacy-lite-video-embeds.php:116
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: privacy-lite-video-embeds.php:124
+#: privacy-lite-video-embeds.php:134
 msgid "Click-to-load video embeds"
 msgstr "क्लिक-टू-लोड वीडियो एम्बेड"
 
-#: privacy-lite-video-embeds.php:126
+#: privacy-lite-video-embeds.php:136
 msgid ""
-"Replace video embeds from YouTube with local thumbnails and load the video "
-"player only after click."
+"Choose which video platforms use local thumbnails and click-to-load players."
 msgstr ""
-"YouTube से वीडियो एम्बेड को स्थानीय थंबनेल से बदलें और क्लिक करने के बाद ही वीडियो प्लेयर "
-"लोड करें।"
+"चुनें कि किन वीडियो प्लेटफ़ॉर्म के लिए स्थानीय थंबनेल दिखें और क्लिक करने पर प्लेयर लोड हो।"
 
-#: privacy-lite-video-embeds.php:131
+#: privacy-lite-video-embeds.php:141
+msgid "Video platforms"
+msgstr "वीडियो प्लेटफ़ॉर्म"
+
+#: privacy-lite-video-embeds.php:142
 msgid "Replacement scope"
 msgstr "प्रतिस्थापन का दायरा"
 
-#: privacy-lite-video-embeds.php:132
+#: privacy-lite-video-embeds.php:143
 msgid "Consent text"
 msgstr "सहमति पाठ"
 
-#: privacy-lite-video-embeds.php:133
+#: privacy-lite-video-embeds.php:144
 msgid "Consent message"
 msgstr "सहमति संदेश"
 
-#: privacy-lite-video-embeds.php:134
+#: privacy-lite-video-embeds.php:145
 msgid "Autoplay after click"
 msgstr "क्लिक के बाद ऑटोप्ले"
 
-#: privacy-lite-video-embeds.php:135
+#: privacy-lite-video-embeds.php:146
 msgid "Play button color"
 msgstr "बटन का रंग चलाएं"
 
-#: privacy-lite-video-embeds.php:144
+#: privacy-lite-video-embeds.php:155
 msgid ""
-"This site uses Privacy Lite Video Embeds for YouTube to display YouTube "
-"videos with a local placeholder. Before a visitor clicks a video "
-"placeholder, the visitor browser does not load the YouTube player or remote "
-"YouTube thumbnails. If the visitor chooses to play a video, the YouTube "
-"player is loaded from the privacy-enhanced youtube-nocookie.com domain and "
-"YouTube/Google may process data according to their own terms and privacy "
-"policy."
+"This site uses local placeholders for enabled YouTube or Vimeo embeds. "
+"Thumbnails can be requested by our server and cached locally. After you "
+"click, your browser connects to the selected provider. YouTube uses its "
+"privacy-enhanced player. Vimeo uses Do Not Track but may still use essential "
+"cookies and receive existing cookies."
 msgstr ""
-"यह साइट स्थानीय प्लेसहोल्डर के साथ YouTube वीडियो प्रदर्शित करने के लिए YouTube के लिए "
-"गोपनीयता लाइट वीडियो एम्बेड का उपयोग करती है। इससे पहले कि कोई विज़िटर किसी वीडियो "
-"प्लेसहोल्डर पर क्लिक करे, विज़िटर ब्राउज़र YouTube प्लेयर या दूरस्थ YouTube थंबनेल लोड नहीं "
-"करता है. यदि विज़िटर वीडियो चलाना चुनता है, तो YouTube प्लेयर को गोपनीयता-उन्नत "
-"youtube-nocookie.com डोमेन से लोड किया जाता है और YouTube/Google अपनी शर्तों और "
-"गोपनीयता नीति के अनुसार डेटा संसाधित कर सकता है।"
+"यह साइट सक्षम किए गए YouTube या Vimeo एम्बेड के लिए स्थानीय प्लेसहोल्डर का उपयोग "
+"करती है। हमारा सर्वर थंबनेल के लिए अनुरोध भेजकर उन्हें स्थानीय कैश में रख सकता है। क्लिक करने "
+"के बाद आपका ब्राउज़र चुने गए प्रदाता से जुड़ता है। YouTube का प्लेयर उन्नत गोपनीयता मोड "
+"का उपयोग करता है। Vimeo में Do Not Track सक्षम रहता है, फिर भी वह आवश्यक कुकीज़ का "
+"उपयोग कर सकता है और मौजूदा कुकीज़ प्राप्त कर सकता है।"
 
-#: privacy-lite-video-embeds.php:156
-msgid "Privacy Lite Video"
-msgstr "गोपनीयता लाइट वीडियो"
+#: privacy-lite-video-embeds.php:182
+msgid "Click-to-load players for YouTube and Vimeo."
+msgstr "क्लिक करने पर YouTube और Vimeo प्लेयर लोड करें।"
 
-#: privacy-lite-video-embeds.php:171
-msgid "Fast video embeds for YouTube. Nothing loads until click."
-msgstr "YouTube के लिए तेज़ वीडियो एम्बेड. क्लिक होने तक कुछ भी लोड नहीं होता है।"
-
-#: privacy-lite-video-embeds.php:177
+#: privacy-lite-video-embeds.php:188
 msgid "Privacy behavior"
 msgstr "गोपनीयता व्यवहार"
 
-#: privacy-lite-video-embeds.php:178
+#: privacy-lite-video-embeds.php:189
 msgid ""
-"Before click, the frontend loads only local HTML, CSS, JavaScript and "
-"locally cached thumbnails. YouTube is loaded from youtube-nocookie.com only "
-"after the visitor clicks the placeholder."
+"Enabled players load after a click. YouTube uses youtube-nocookie.com. Vimeo "
+"uses Do Not Track (DNT) and may still use essential cookies."
 msgstr ""
-"क्लिक करने से पहले, फ्रंटएंड केवल स्थानीय HTML, CSS, JavaScript और स्थानीय रूप से कैश्ड "
-"थंबनेल लोड करता है। YouTube youtube-nocookie.com से तभी लोड होता है जब विज़िटर "
-"प्लेसहोल्डर पर क्लिक करता है।"
+"सक्षम प्लेयर क्लिक करने के बाद लोड होते हैं। YouTube, youtube-nocookie.com का उपयोग "
+"करता है। Vimeo में Do Not Track (DNT) सक्षम रहता है, फिर भी वह आवश्यक कुकीज़ का "
+"उपयोग कर सकता है।"
 
-#: privacy-lite-video-embeds.php:179
+#: privacy-lite-video-embeds.php:190
 msgid ""
-"To verify this, open your browser Network panel and reload a page with a "
-"YouTube embed: before the click there should be no third-party video player "
-"requests initiated by this plugin."
+"To verify this, open your browser Network panel and reload a page with an "
+"enabled video embed: before the click there should be no third-party video "
+"player requests initiated by this plugin."
 msgstr ""
-"इसे सत्यापित करने के लिए, अपना ब्राउज़र नेटवर्क पैनल खोलें और YouTube एम्बेड के साथ एक पृष्ठ "
-"को फिर से लोड करें: क्लिक से पहले इस प्लगइन द्वारा शुरू किए गए कोई तृतीय-पक्ष वीडियो "
-"प्लेयर अनुरोध नहीं होना चाहिए।"
+"जाँचने के लिए ब्राउज़र का नेटवर्क पैनल खोलें और ऐसा पृष्ठ फिर से लोड करें जिसमें किसी सक्षम "
+"प्लेटफ़ॉर्म का वीडियो एम्बेड हो। क्लिक से पहले इस प्लगइन से किसी बाहरी वीडियो प्लेयर को "
+"कोई अनुरोध नहीं जाना चाहिए।"
 
-#: privacy-lite-video-embeds.php:196
+#: privacy-lite-video-embeds.php:207
 msgid "Thumbnail tools"
 msgstr "थंबनेल उपकरण"
 
-#: privacy-lite-video-embeds.php:197
+#: privacy-lite-video-embeds.php:208
 msgid ""
 "Use these tools for existing content, troubleshooting, or after changing "
-"many YouTube embeds."
+"video embeds."
 msgstr ""
-"इन टूल का इस्तेमाल मौजूदा सामग्री, समस्या हल करने या कई YouTube एम्बेड बदलने के बाद करें."
+"इन टूल का उपयोग मौजूदा सामग्री के लिए, समस्याएँ हल करने के लिए या एम्बेड किए गए वीडियो "
+"बदलने के बाद करें।"
 
-#: privacy-lite-video-embeds.php:202
+#: privacy-lite-video-embeds.php:213
 msgid "Scan content and generate missing thumbnails"
 msgstr "सामग्री को स्कैन करें और लापता थंबनेल उत्पन्न करें"
 
 #. translators: %d: maximum number of published public posts/pages scanned per run.
-#: privacy-lite-video-embeds.php:207
+#: privacy-lite-video-embeds.php:218
 #, php-format
 msgid ""
 "Scans up to %d published public posts/pages per run and downloads missing "
@@ -157,15 +152,15 @@ msgstr ""
 "प्रति रन %d प्रकाशित सार्वजनिक पोस्ट/पेज तक स्कैन करता है और स्थानीय थंबनेल गायब हो "
 "जाता है। बार-बार चलाने पर स्कैन वहीं से जारी रहता है जहाँ पिछली बार रुका था।"
 
-#: privacy-lite-video-embeds.php:219
+#: privacy-lite-video-embeds.php:230
 msgid "Clear local thumbnail cache"
 msgstr "स्थानीय थंबनेल कैश साफ़ करें"
 
-#: privacy-lite-video-embeds.php:224
-msgid "Delete all locally cached YouTube thumbnails?"
-msgstr "स्थानीय रूप से कैश्ड किए गए सभी YouTube थंबनेल हटाएं?"
+#: privacy-lite-video-embeds.php:235
+msgid "Delete all locally cached video thumbnails?"
+msgstr "क्या स्थानीय कैश में रखे गए सभी वीडियो थंबनेल हटाएँ?"
 
-#: privacy-lite-video-embeds.php:228
+#: privacy-lite-video-embeds.php:239
 msgid ""
 "Deletes locally cached thumbnail files and clears failed-download retry "
 "markers. Thumbnails will be regenerated when content is scanned, saved, or "
@@ -174,44 +169,52 @@ msgstr ""
 "स्थानीय रूप से कैश्ड थंबनेल फ़ाइलों को हटाता है और विफल-डाउनलोड पुन: प्रयास मार्करों को "
 "साफ़ करता है। सामग्री को स्कैन करने, सहेजने या देखने पर थंबनेल पुन: उत्पन्न किए जाएंगे।"
 
-#: privacy-lite-video-embeds.php:239
-msgid "Only Gutenberg YouTube embed blocks"
-msgstr "केवल गुटेनबर्ग YouTube एम्बेड ब्लॉक"
-
-#: privacy-lite-video-embeds.php:240
-msgid "All YouTube videos found in content"
-msgstr "सामग्री में पाए जाने वाले सभी YouTube वीडियो"
-
-#: privacy-lite-video-embeds.php:242
+#: privacy-lite-video-embeds.php:257
 msgid ""
-"Use “All” to also replace classic oEmbeds and manually pasted YouTube "
-"iframes."
+"Enable click-to-load for each platform. Disabled platforms use their "
+"original embeds."
 msgstr ""
-"क्लासिक oEmbed और मैन्युअल रूप से चिपकाए गए YouTube iframes को बदलने के लिए \"सभी\" "
-"का उपयोग करें।"
+"हर प्लेटफ़ॉर्म के लिए क्लिक पर लोड करना अलग से सक्षम करें। अक्षम प्लेटफ़ॉर्म के मूल एम्बेड बने "
+"रहते हैं।"
 
-#: privacy-lite-video-embeds.php:251
+#: privacy-lite-video-embeds.php:264
+msgid "Only Gutenberg video embed blocks"
+msgstr "केवल Gutenberg के वीडियो एम्बेड ब्लॉक"
+
+#: privacy-lite-video-embeds.php:265
+msgid "All supported videos in content"
+msgstr "सामग्री में मौजूद सभी समर्थित वीडियो"
+
+#: privacy-lite-video-embeds.php:267
+msgid ""
+"Choose “All” to include classic oEmbeds, pasted iframes, [video] shortcodes "
+"and Cover video backgrounds."
+msgstr ""
+"क्लासिक oEmbed, पेस्ट किए गए iframe, [video] शॉर्टकोड और कवर ब्लॉक के पृष्ठभूमि "
+"वीडियो शामिल करने के लिए “सभी” चुनें।"
+
+#: privacy-lite-video-embeds.php:276
 msgid "Show a short privacy message inside the placeholder."
 msgstr "प्लेसहोल्डर के अंदर एक छोटा गोपनीयता संदेश दिखाएँ."
 
-#: privacy-lite-video-embeds.php:260
+#: privacy-lite-video-embeds.php:285
 msgid "Displayed only if the consent text option is enabled."
 msgstr "केवल तभी प्रदर्शित होता है जब सहमति पाठ विकल्प सक्षम हो।"
 
-#: privacy-lite-video-embeds.php:269
+#: privacy-lite-video-embeds.php:294
 msgid "Start playback immediately after the user clicks the placeholder."
 msgstr "उपयोगकर्ता द्वारा प्लेसहोल्डर पर क्लिक करने के तुरंत बाद प्लेबैक प्रारंभ करें।"
 
-#: privacy-lite-video-embeds.php:278
+#: privacy-lite-video-embeds.php:303
 msgid "Choose the overlay play button color shown before the video is loaded."
 msgstr "वीडियो लोड होने से पहले दिखाए गए ओवरले प्ले बटन का रंग चुनें।"
 
-#: privacy-lite-video-embeds.php:304 privacy-lite-video-embeds.php:330
+#: privacy-lite-video-embeds.php:333 privacy-lite-video-embeds.php:359
 msgid "You do not have permission to run this tool."
 msgstr "आपको इस उपकरण को चलाने की अनुमति नहीं है."
 
 #. translators: 1: posts scanned, 2: videos found, 3: existing thumbnails, 4: generated thumbnails, 5: failed or unavailable thumbnails.
-#: privacy-lite-video-embeds.php:443
+#: privacy-lite-video-embeds.php:550
 #, php-format
 msgid ""
 "Scan complete. Posts scanned: %1$d. Videos found: %2$d. Existing thumbnails: "
@@ -221,29 +224,37 @@ msgstr ""
 "जनरेटेड: %4$d. विफल या अनुपलब्ध: %5$d."
 
 #. translators: %d: number of deleted local thumbnail files.
-#: privacy-lite-video-embeds.php:465
+#: privacy-lite-video-embeds.php:572
 #, php-format
 msgid "Local thumbnail cache cleared. Deleted files: %d."
 msgstr "स्थानीय थंबनेल कैश साफ़ हो गया। हटाई गई फ़ाइलें: %d."
 
-#: privacy-lite-video-embeds.php:490
+#: privacy-lite-video-embeds.php:597
 msgid "Support development"
 msgstr "विकास का समर्थन करें"
 
-#: privacy-lite-video-embeds.php:491
+#: privacy-lite-video-embeds.php:598
 msgid "Buy me a coffee on Ko-fi"
 msgstr "मेरे लिए को-फाई पर एक कॉफ़ी खरीदो"
 
 #. translators: %s: video title.
-#: privacy-lite-video-embeds.php:580
+#: privacy-lite-video-embeds.php:681
 #, php-format
 msgid "Play video: %s"
 msgstr "वीडियो चलाएं: %s"
 
-#: privacy-lite-video-embeds.php:582
+#: privacy-lite-video-embeds.php:683
+msgid "Play Vimeo video"
+msgstr "Vimeo वीडियो चलाएँ"
+
+#: privacy-lite-video-embeds.php:683
 msgid "Play YouTube video"
 msgstr "YouTube वीडियो चलाएं"
 
-#: privacy-lite-video-embeds.php:851
+#: privacy-lite-video-embeds.php:689
 msgid "The video is loaded from YouTube only after your click."
 msgstr "आपके क्लिक के बाद ही वीडियो YouTube से लोड किया जाता है।"
+
+#: privacy-lite-video-embeds.php:691 privacy-lite-video-embeds.php:1084
+msgid "The video player loads only after your click."
+msgstr "वीडियो प्लेयर आपके क्लिक करने के बाद ही लोड होता है।"

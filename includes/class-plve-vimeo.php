@@ -5,6 +5,18 @@ if (!defined('ABSPATH')) {
 }
 
 final class PLVE_Vimeo {
+    public static function remove_unused_sdk(string $content): string {
+        // Captions or block boundaries can separate the SDK from the iframe it accompanied.
+        if (false === stripos($content, 'player.vimeo.com/api/player.js')
+            || false === strpos($content, 'data-plve-provider="vimeo"')
+            || preg_match('~<iframe\b[^>]*player\.vimeo\.com/|\sdata-vimeo-(?:id|url)\s*=~i', $content)) {
+            return $content;
+        }
+
+        $sdk = '<script\b[^>]*\s+src\s*=\s*(?<quote>["\']?)(?:https:)?//player\.vimeo\.com/api/player\.js(?:[?#][^\s"\'<>]*)?\k<quote>(?=\s|>)[^>]*>\s*</script\s*>';
+        return preg_replace('~(?:<br\s*/?>\s*)?(?<paragraph><p>\s*)?' . $sdk . '(?(paragraph)\s*</p>)~i', '', $content) ?? $content;
+    }
+
     public static function parse(string $host, string $path, array $query): ?array {
         if ('player.vimeo.com' === $host) {
             $pattern = '#^video/([1-9][0-9]{0,15})$#D';

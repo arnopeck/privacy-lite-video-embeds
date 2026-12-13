@@ -1,100 +1,49 @@
-# WordPress.org visual assets
+# Privacy Lite Video Embeds
 
-This document defines the visual direction for the WordPress.org plugin assets.
+## WordPress.org listing
 
-## Main positioning
+Use **Privacy Lite Video Embeds** as the display name in the plugin header, the directory listing and the settings screen. Keep the slug and text domain `privacy-lite-video-embeds`.
 
-**Click-to-load video embeds. Nothing loads until click.**
+Use this short description in the listing and the GitHub README.
 
-The visual identity should focus on speed, lightness and avoiding unnecessary script loading before user interaction.
+> Lightweight, privacy-friendly video embeds for YouTube and Vimeo with local thumbnails and click-to-load players.
 
-Privacy is part of the product, but the main visual message should be performance-first: pages stay light, embedded videos are loaded only on demand.
+Keep both `youtube` and `vimeo` in the directory tags. The FAQ explains how the two players handle privacy and identifies the plugin as an independent project.
 
 ## Directory screenshots
 
-The [screenshot gallery](../README.md#screenshots) uses the numbered PNGs in [docs/screenshots](screenshots/). For the 1.1.0 directory release, copy these files to the plugin’s top-level SVN `assets/` directory, keeping the filenames and the numbered captions in `readme.txt` in the same order.
+The [GitHub gallery](../README.md#screenshots) and the [WordPress.org captions](../readme.txt) use the same order.
 
-## Assets to create
+1. [Settings](screenshots/screenshot-1.png) shows the separate YouTube and Vimeo switches, replacement scope, consent message, autoplay and button color.
+2. [YouTube](screenshots/screenshot-2.png) shows the Flamenco example with a custom blue play button and no consent message.
+3. [Vimeo](screenshots/screenshot-3.png) shows a local thumbnail and the consent message. Keep the *Big Buck Bunny* attribution and license links in both readmes.
 
-### Banner
+When publishing 1.1.0 to WordPress.org, copy the three numbered PNGs from [docs/screenshots](screenshots/) to the top-level SVN `assets/` directory. Preserve the filenames and caption order. The plugin's own `assets/` folder contains the files WordPress loads at runtime.
 
-Required size:
+## Banner
 
-```text
-1544 × 500 px
-```
-
-Suggested WordPress.org filenames:
-
-```text
-assets/banner-1544x500.png
-assets/banner-772x250.png
-```
-
-Main copy:
+Use the plugin name as the headline and describe the supported platforms on a separate line.
 
 ```text
 Privacy Lite Video Embeds
-Click-to-load video embeds. Nothing loads until click.
+Load YouTube and Vimeo players on click
+Local thumbnails · Keyboard support
 ```
 
-Visual concept:
+Show a large video preview with a recognizable play button. Keep the text legible at both sizes. The thumbnail can appear before activation, so describe the player as loading on click.
 
-- clean website/page background;
-- central lightweight video placeholder;
-- clear generic play button;
-- small abstract “script blocks” or loading elements paused/disabled before click;
-- visual sense of speed/lightness, such as subtle motion lines or a feather-like lightweight cue;
-- no official YouTube logo;
-- no trademark-heavy YouTube styling;
-- no exaggerated legal/compliance claims.
+| File | Dimensions |
+| --- | --- |
+| `assets/banner-1544x500.png` | 1544 × 500 px |
+| `assets/banner-772x250.png` | 772 × 250 px |
 
-Possible supporting micro-copy, if space allows:
+## Icon
 
-```text
-Local thumbnails · No unnecessary scripts · Load on click
-```
+Use a generic play button in a lightweight frame. A small shield or feather can suggest privacy or speed if it remains legible at the smaller size.
 
-### Icon
+| File | Dimensions |
+| --- | --- |
+| `assets/icon-256x256.png` | 256 × 256 px |
+| `assets/icon-128x128.png` | 128 × 128 px |
 
-Required sizes:
-
-```text
-256 × 256 px
-128 × 128 px
-```
-
-Suggested WordPress.org filenames:
-
-```text
-assets/icon-256x256.png
-assets/icon-128x128.png
-```
-
-Icon concept:
-
-- generic play button inside a lightweight frame;
-- small speed/lightness cue;
-- optional tiny shield or lock, but not dominant;
-- avoid using the official YouTube logo.
-
-## Style direction
-
-- Modern, clean, lightweight.
-- High contrast and readable at small sizes.
-- Performance-first, privacy-aware.
-- Minimal palette.
-- Avoid dark cookie-banner/legal aesthetic.
-- Avoid making the plugin look like a YouTube product.
-
-## Preferred text hierarchy for banner
-
-1. Plugin name: `Privacy Lite Video Embeds`
-2. Main promise: `Click-to-load video embeds. Nothing loads until click.`
-3. Optional support line: `Local thumbnails · No unnecessary scripts · Load on click`
-
-## Notes
-
-The visual should communicate that embedded videos do not weigh down the page before interaction.
-
-Think: a video embed that is “asleep” or “inactive” until the visitor clicks it.
+Use a simple, high-contrast palette. Avoid official platform logos, styling that suggests an endorsement by YouTube or Vimeo, and promises of cookie-free playback or legal compliance.

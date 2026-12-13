@@ -1,4 +1,4 @@
-=== Privacy Lite Video Embeds for YouTube and Vimeo ===
+=== Privacy Lite Video Embeds ===
 Contributors: arnopeck
 Donate link: https://ko-fi.com/luminescenza
 Tags: youtube, embeds, privacy, performance, vimeo
@@ -9,11 +9,11 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show a local thumbnail for YouTube and Vimeo videos. The player loads after the visitor clicks or activates the play button with the keyboard.
+Lightweight, privacy-friendly video embeds for YouTube and Vimeo with local thumbnails and click-to-load players.
 
 == Description ==
 
-Enable YouTube and Vimeo independently under Settings > Privacy Lite Video. Both platforms are enabled by default. Choose Gutenberg embed blocks only or include classic oEmbeds and pasted iframes. Disabled platforms keep their original WordPress embeds.
+Privacy Lite Video Embeds shows a local preview until the visitor clicks or activates the play button with the keyboard. Enable YouTube and Vimeo independently under Settings > Privacy Lite Video Embeds. Both platforms are enabled by default. Choose Gutenberg embed blocks only or include classic oEmbeds, pasted iframes, video shortcodes and Cover video backgrounds. Disabled platforms keep their original WordPress embeds.
 
 For enabled embeds, the visitor's browser loads the thumbnail from your site. If it is unavailable, the play button still works with a local fallback. YouTube uses its privacy-enhanced domain and Vimeo uses Do Not Track. The plugin preserves Vimeo unlisted links and video start times.
 
@@ -22,7 +22,7 @@ For enabled embeds, the visitor's browser loads the thumbnail from your site. If
 * Replaces Gutenberg video embed blocks.
 * Optional replacement scope for all supported videos found in post content.
 * Replaces classic oEmbed output when scope is set to "All".
-* Replaces manually pasted video iframes when scope is set to "All".
+* Protects pasted iframes, WordPress `[video]` shortcodes and Cover video backgrounds when scope is set to "All".
 * Downloads thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
 * Serves thumbnails locally from `/wp-content/uploads/privacy-lite-video-embeds/`.
 * Falls back to a local CSS placeholder when no thumbnail can be downloaded.
@@ -39,8 +39,8 @@ For enabled embeds, the visitor's browser loads the thumbnail from your site. If
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/privacy-lite-video-embeds/`, or install it from the WordPress plugin screen when available.
-2. Activate **Privacy Lite Video Embeds for YouTube and Vimeo**.
-3. Go to **Settings > Privacy Lite Video**.
+2. Activate **Privacy Lite Video Embeds**.
+3. Go to **Settings > Privacy Lite Video Embeds**.
 4. Choose the replacement scope and placeholder options.
 5. For existing sites, run **Scan content and generate missing thumbnails** from the settings page.
 
@@ -56,11 +56,11 @@ No account or API key is required.
 
 = How do I enable just YouTube or just Vimeo? =
 
-Open **Settings > Privacy Lite Video**. Under **Video platforms**, leave the platform you want checked, uncheck the other and save. Both are enabled by default. A disabled platform uses its original embed, so its player may load as soon as the page opens.
+Open **Settings > Privacy Lite Video Embeds**. Under **Video platforms**, leave the platform you want checked, uncheck the other and save. Both are enabled by default. A disabled platform uses its original embed, so its player may load as soon as the page opens.
 
 = Can I replace only Gutenberg embeds? =
 
-Yes. Under **Replacement scope**, choose **Only Gutenberg video embed blocks**. Choose **All supported videos in content** to include classic WordPress oEmbeds and pasted player iframes in post content. Both choices apply to the platforms you enable.
+Yes. Under **Replacement scope**, choose **Only Gutenberg video embed blocks**. Choose **All supported videos in content** to include classic WordPress oEmbeds, pasted player iframes, `[video]` shortcodes and Cover video backgrounds. Both choices apply to the platforms you enable. On a Cover block, use the play button in the top corner to load a muted, looping background video.
 
 = Does a visitor connect to YouTube or Vimeo before pressing play? =
 
@@ -80,13 +80,13 @@ Yes. A YouTube embed keeps its playlist ID and its position when the URL include
 
 = When are thumbnails downloaded, and what if one is missing? =
 
-Saving a post queues missing thumbnails for WordPress cron. On a page with a missing thumbnail, the browser can ask your site for it in the background. The server fetches the image and saves it in WordPress uploads. The play button is available while the image loads and stays available if the download fails.
+Saving a post queues missing thumbnails for WordPress cron. The scanner skips ordinary text links. On a page with a missing thumbnail, the browser can ask your site for it in the background. The server fetches the image and saves it in WordPress uploads. The play button is available while the image loads and stays available if the download fails.
 
 Failed downloads are held for 12 hours before another attempt. To retry sooner, use **Clear local thumbnail cache**, then **Scan content and generate missing thumbnails**. Clearing the cache removes all cached video thumbnails.
 
 = Can I change the play button color or hide the message? =
 
-Yes. In **Settings > Privacy Lite Video**, choose a **Play button color** or turn off **Consent text**. Both settings apply to the local placeholder. Hiding the message still leaves the player waiting for the visitor to activate it.
+Yes. In **Settings > Privacy Lite Video Embeds**, choose a **Play button color** or turn off **Consent text**. Both settings apply to the local placeholder. Hiding the message still leaves the player waiting for the visitor to activate it.
 
 = How do I check that click-to-load is working? =
 
@@ -116,7 +116,9 @@ This plugin is developed independently of YouTube, Google and Vimeo.
 == Changelog ==
 
 = 1.1.0 =
+* The plugin is now called Privacy Lite Video Embeds. Existing installations and settings carry over.
 * Add Vimeo thumbnails, click-to-load DNT playback and independent switches for YouTube and Vimeo.
+* Cover video backgrounds and video shortcodes now wait for activation in “All” mode. Thumbnail scans skip ordinary links.
 
 = 1.0.6 =
 * Preserve YouTube playlists and their position, keep other providers' embeds intact, and transfer keyboard focus to the player after activation.
@@ -150,7 +152,7 @@ This plugin is developed independently of YouTube, Google and Vimeo.
 == Upgrade Notice ==
 
 = 1.1.0 =
-YouTube and Vimeo replacements are enabled by default. Select the platforms you want in Settings > Privacy Lite Video.
+The new name is Privacy Lite Video Embeds. YouTube and Vimeo replacements are enabled by default. Select the platforms you want in Settings > Privacy Lite Video Embeds.
 
 = 1.0.5 =
 Fixes keyboard activation compatibility with Lightbox PhotoSwipe and other document click handlers.

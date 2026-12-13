@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for Privacy Lite Video Embeds for YouTube.
+ * Uninstall cleanup for Privacy Lite Video Embeds.
  *
  * @package Privacy_Lite_Video_Embeds
  */

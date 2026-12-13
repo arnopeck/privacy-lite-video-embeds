@@ -1,6 +1,6 @@
-# Privacy Lite Video Embeds for YouTube and Vimeo
+# Privacy Lite Video Embeds
 
-Show a local thumbnail for YouTube and Vimeo videos. The player loads after the visitor clicks or activates the play button with the keyboard.
+Lightweight, privacy-friendly video embeds for YouTube and Vimeo with local thumbnails and click-to-load players.
 
 ## Requirements
 
@@ -11,9 +11,8 @@ Show a local thumbnail for YouTube and Vimeo videos. The player loads after the 
 
 - Independent switches for YouTube and Vimeo, both enabled by default.
 - Replaces Gutenberg embed blocks for the enabled platforms.
-- Optional replacement scope for all supported videos found in post content.
-- Replaces classic oEmbed output when scope is set to “All”.
-- Replaces manually pasted video iframes when scope is set to “All”.
+- The “All” setting also covers classic oEmbeds, pasted iframes, WordPress `[video]` shortcodes and video backgrounds in Cover blocks.
+- Cover backgrounds start muted and loop after activation. The play button sits in the top corner so the title and links remain accessible.
 - Downloads thumbnails server-side, in the background, into the WordPress uploads directory. Downloads never block visitor page loads.
 - Pre-generates local thumbnails when a post is saved, where possible.
 - Avoids repeated failed thumbnail downloads for 12 hours.
@@ -30,24 +29,20 @@ Show a local thumbnail for YouTube and Vimeo videos. The player loads after the 
 - Admin tool to clear the local thumbnail cache.
 - Privacy verification notes in the settings page.
 - WordPress privacy policy helper text.
-- Translation template in `/languages/`.
+- Includes translations for 14 locales.
 - WordPress.org-compatible `readme.txt`.
 - GPL license file.
 - Uninstall cleanup for options, failed-download transients and local thumbnail files.
 
 ## Settings
 
-Go to:
-
-`Settings > Privacy Lite Video`
-
-Available options:
+Open **Settings > Privacy Lite Video Embeds** in WordPress.
 
 - **Video platforms**
   - Enable or disable YouTube and Vimeo independently. Disabled platforms use their original embeds.
 - **Replacement scope**
   - Only Gutenberg video embed blocks
-  - All supported videos found in content
+  - All supported videos in content
 - **Consent text**
   - Enable/disable the short message shown in the placeholder
 - **Consent message**
@@ -113,7 +108,7 @@ The downloaded image is validated before being saved.
 
 If no valid thumbnail can be downloaded, the frontend uses a CSS-only local placeholder. Failed thumbnail download attempts are cached for 12 hours to avoid repeated server-side requests.
 
-When a post is saved, the plugin also scans the content and queues missing thumbnails for background generation via WordPress cron. This keeps the frontend lighter for newly edited content.
+When a post is saved, the plugin queues missing thumbnails for background generation via WordPress cron. The scanner follows the platform and scope settings. Standalone video URLs can become classic embeds. Ordinary links and URLs in running text do not trigger downloads.
 
 ## External services
 
@@ -137,8 +132,8 @@ Some Vimeo streams are encrypted. Chrome needs a secure context for encrypted pl
 ## Installation
 
 1. Upload the plugin folder to `wp-content/plugins/privacy-lite-video-embeds/`.
-2. Activate **Privacy Lite Video Embeds for YouTube and Vimeo** in WordPress.
-3. Configure the options under `Settings > Privacy Lite Video`.
+2. Activate **Privacy Lite Video Embeds** in WordPress.
+3. Configure the options under `Settings > Privacy Lite Video Embeds`.
 4. For existing sites, run the thumbnail scanner once or more from the settings page.
 
 ## Development notes
@@ -164,11 +159,11 @@ languages/
 
 ## Translations
 
-A translation template is included in `/languages/`. Translations can be provided through standard WordPress language packs or local WordPress translation files using the plugin text domain `privacy-lite-video-embeds`.
+The `languages/` directory contains the translation template and 14 bundled translations. The plugin name stays the same in every language. Translations can be provided through standard WordPress language packs or local WordPress translation files using the plugin text domain `privacy-lite-video-embeds`.
 
 ## License
 
-Privacy Lite Video Embeds for YouTube and Vimeo is licensed under the GNU General Public License v2.0 or later (`GPL-2.0-or-later`).
+Privacy Lite Video Embeds is licensed under the GNU General Public License v2.0 or later (`GPL-2.0-or-later`).
 
 The same GPL-compatible licensing approach applies to the plugin code, included local assets, and WordPress.org assets created for this project, unless a specific file states otherwise.
 
